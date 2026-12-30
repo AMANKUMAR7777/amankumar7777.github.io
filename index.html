@@ -26,8 +26,8 @@
         }
       })(document.documentElement);
     </script>
-    <script type="module" crossorigin src="./assets/index-DKdGL_xP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BbqfmIzD.css">
+    <script type="module" crossorigin src="./assets/index-atI_oaqY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DFM-lOXI.css">
   </head>
   <body>
     <a class="skip" href="#work">Skip to projects</a>
@@ -36,23 +36,46 @@
 
     <header class="bar top">
       <a class="name" href="#top" data-magnet>Aman Kumar</a>
-      <nav aria-label="Main">
-        <a class="line" href="#work">Work</a>
-        <a class="line" href="#more">More</a>
-        <a class="line" href="#about">About</a>
-        <a class="line" href="#contact">Contact</a>
+      <nav class="links-main" aria-label="Main">
+        <i class="block" aria-hidden="true"></i>
+        <a href="#work">Work</a>
+        <a href="#more">More</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
       <fieldset class="grades">
-        <legend class="sr">Color grade</legend>
+        <legend class="sr">Color theme</legend>
         <label title="Night"><input type="radio" name="grade" value="night" /><i></i><span class="sr">Night</span></label>
         <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><i></i><span class="sr">Darkroom</span></label>
         <label title="Dusk"><input type="radio" name="grade" value="dusk" /><i></i><span class="sr">Dusk</span></label>
       </fieldset>
+      <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
     </header>
 
+    <dialog class="menu" aria-label="Menu">
+      <button class="menu-close" type="button">Close</button>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#more">More projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav class="menu-scenes" aria-label="Featured projects">
+        <a href="#honelm">HoneLM</a>
+        <a href="#lumenquill">Lumenquill</a>
+        <a href="#billet">Billet</a>
+        <a href="#glsl-stress">GLSL Stress</a>
+        <a href="#paper-drive">Paper Drive Storage</a>
+        <a href="#gigapixelcam">GigapixelCam</a>
+        <a href="#pi-cpu-gpu">Pi CPU vs GPU</a>
+        <a href="#siftai">SiftAI</a>
+      </nav>
+    </dialog>
+
     <div class="bar bottom">
+      <button class="play" type="button" data-play aria-label="Play the film" hidden><i aria-hidden="true"></i></button>
       <nav class="timeline" aria-label="Scenes">
-        <div class="played" aria-hidden="true"></div>
+        <div class="track" aria-hidden="true"><div class="played"></div></div>
           <a href="#top" data-tick="top"><span>Opening</span></a>
           <a href="#honelm" data-tick="honelm"><span>HoneLM</span></a>
           <a href="#lumenquill" data-tick="lumenquill"><span>Lumenquill</span></a>
@@ -65,9 +88,9 @@
           <a href="#more" data-tick="more"><span>More projects</span></a>
           <a href="#about" data-tick="about"><span>About</span></a>
           <a href="#contact" data-tick="contact"><span>Contact</span></a>
+        <i class="playhead" aria-hidden="true"></i>
       </nav>
-      <p class="caption" aria-hidden="true"></p>
-      <button class="play" type="button" data-play hidden><i aria-hidden="true"></i><span>Play</span></button>
+      <p class="scene" aria-hidden="true">Opening</p>
     </div>
 
     <main>
@@ -76,12 +99,12 @@
           <div class="copy">
             <h1 class="big" data-hero-title>Aman Kumar</h1>
             <p class="tagline" data-hero>Small, sharp software that runs on your own machine.</p>
+            <p class="intro" data-hero>I'm a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
             <div class="foot" data-hero>
               <button class="key hot" type="button" data-play data-magnet hidden>Play the film</button>
               <a class="key" href="#work" data-magnet>Browse the work</a>
             </div>
           </div>
-          <p class="subtitle" data-hero>I'm a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
         </div>
       </section>
 
@@ -98,7 +121,7 @@
                 <span class="stack">Python, Ollama</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>All 80 test cases. The six glowing ones are still wrong.</p>
+            <p class="subtitle"><span>All 80 test cases. The six glowing ones are still wrong.</span></p>
           </div>
         </section>
         <section class="stop project" id="lumenquill" data-copy="right" data-stop aria-labelledby="lumenquill-title">
@@ -112,7 +135,7 @@
                 <span class="stack">Rust</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>A king, and one line of play lit up. The engine keeps a compact line like this for every opening move it searches.</p>
+            <p class="subtitle"><span>A king, and one line of play lit up. The engine keeps a compact line like this for every opening move it searches.</span></p>
           </div>
         </section>
         <section class="stop project" id="billet" data-copy="left" data-stop aria-labelledby="billet-title">
@@ -126,7 +149,7 @@
                 <span class="stack">JavaScript, Python, LoRA and QLoRA</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>The block is the frozen model. The glowing strips are the LoRA adapter, the only part that gets trained.</p>
+            <p class="subtitle"><span>The block is the frozen model. The glowing strips are the LoRA adapter, the only part that gets trained.</span></p>
           </div>
         </section>
         <section class="stop project" id="glsl-stress" data-copy="right" data-stop aria-labelledby="glsl-stress-title">
@@ -140,7 +163,7 @@
                 <span class="stack">JavaScript, WebGL, GLSL</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>A Menger sponge, one of the six fractals.</p>
+            <p class="subtitle"><span>A Menger sponge, one of the six fractals.</span></p>
           </div>
         </section>
         <section class="stop project" id="paper-drive" data-copy="left" data-stop aria-labelledby="paper-drive-title">
@@ -154,7 +177,7 @@
                 <span class="stack">Python</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>One printed page. The glowing corners let the decoder find the sheet and flatten it.</p>
+            <p class="subtitle"><span>One printed page. The glowing corners let the decoder find the sheet and flatten it.</span></p>
           </div>
         </section>
         <section class="stop project" id="gigapixelcam" data-copy="right" data-stop aria-labelledby="gigapixelcam-title">
@@ -168,7 +191,7 @@
                 <span class="stack">Dart, Flutter, Android</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>Five overlapping frames, one picture.</p>
+            <p class="subtitle"><span>Five overlapping frames, one picture.</span></p>
           </div>
         </section>
         <section class="stop project" id="pi-cpu-gpu" data-copy="left" data-stop aria-labelledby="pi-cpu-gpu-title">
@@ -182,7 +205,7 @@
                 <span class="stack">Rust, WGSL compute shaders</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>The first 620 hex digits of π. Taller bars are bigger digits, and every F glows.</p>
+            <p class="subtitle"><span>The first 620 hex digits of π. Taller bars are bigger digits, and every F glows.</span></p>
           </div>
         </section>
         <section class="stop project" id="siftai" data-copy="right" data-stop aria-labelledby="siftai-title">
@@ -196,7 +219,7 @@
                 <span class="stack">Python, Ollama</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>Loose files above, sorted folders below. Follow the glowing ones.</p>
+            <p class="subtitle"><span>Loose files above, sorted folders below. Follow the glowing ones.</span></p>
           </div>
         </section>
       </div>

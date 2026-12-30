@@ -58,22 +58,26 @@ if (lenis) {
 const stops = $$('[data-stop]');
 const ticks = $$('[data-tick]');
 const played = $('.played');
-const navLinks = $$('.top nav a');
+const playhead = $('.playhead');
+const sceneName = $('.scene');
+const navLinks = $$('.links-main a');
+const block = $('.block');
 let marks = [];
 let end = 1;
+let frame = { top: 0, height: innerHeight };
 
 function measure() {
   marks = stops.map((el) => ({ top: el.getBoundingClientRect().top + scrollY, height: el.offsetHeight, id: el.id }));
   end = Math.max(1, root.scrollHeight - innerHeight);
-  ticks.forEach((t, i) => (t.style.left = `${1.5 + 97 * Math.min(1, marks[i].top / end)}%`));
-  const head = $('.bar.top').offsetHeight;
+  ticks.forEach((t, i) => (t.style.left = `${100 * Math.min(1, marks[i].top / end)}%`));
+  slide(true);
+  frame = $('#stage').getBoundingClientRect();
   stage?.rooms(
     stops.map((el) => {
       const pin = $('.pin', el);
-      if (!pin) return [0.1, 0.62];
-      const bar = Math.min(head, innerHeight * 0.12) / innerHeight;
+      if (!pin) return [0.04, 0.6];
       const words = Math.min(...[...pin.children].map((c) => c.offsetTop));
-      return [bar, words / innerHeight - 0.015];
+      return [0.03, (words - frame.top) / frame.height - 0.02];
     }),
   );
 }
@@ -92,24 +96,86 @@ function follow() {
     t.classList.toggle('here', i === here);
     t.classList.toggle('done', i < here);
   });
-  played.style.scale = `${0.015 + 0.97 * clamp01(scrollY / end)} 1`;
-  const m = marks[here];
-  const settled = Math.abs(goal - here) < 0.02 && (here || scrollY < vh * 0.5) && scrollY > m.top - vh * 0.02;
-  caption(settled ? id : '');
+  const seen = clamp01(scrollY / end);
+  played.style.scale = `${seen} 1`;
+  playhead.style.left = `${100 * seen}%`;
+  sceneName.textContent = ticks[here]?.textContent || '';
   const inWork = here > 0 && here < 9;
-  navLinks.forEach((a) => a.classList.toggle('here', a.hash === `#${id}` || (a.hash === '#work' && inWork)));
+  const now = navLinks.find((a) => a.hash === `#${id}` || (a.hash === '#work' && inWork)) || null;
+  if (now !== current) {
+    current = now;
+    navLinks.forEach((a) => (a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    slide();
+  }
 }
 
-// Subtitles cut in once a shot has settled, and out before the next one.
-const captionEl = $('.caption');
-let spoken = '';
-function caption(id) {
-  if (id === spoken || (!root.classList.contains('shown') && !calm)) return;
-  spoken = id;
-  const text = (id && $(`#${id} .subtitle`)?.textContent) || '';
-  gsap.killTweensOf(captionEl);
-  gsap.timeline().to(captionEl, { opacity: 0, duration: captionEl.textContent ? 0.2 : 0 }).add(() => (captionEl.textContent = text)).to(captionEl, { opacity: text ? 1 : 0, duration: 0.3 });
+// The accent block in the menu follows the scene, or the pointer while it is over a link.
+let current = null;
+let hovered = null;
+function slide(instant) {
+  const to = hovered || current;
+  navLinks.forEach((a) => a.classList.toggle('lit', a === to));
+  const jump = instant || !block.classList.contains('on');
+  block.classList.toggle('on', !!to);
+  if (to?.offsetWidth) gsap.to(block, { x: to.offsetLeft, width: to.offsetWidth, duration: jump || calm ? 0 : 0.5, ease: 'expo.out', overwrite: true });
 }
+navLinks.forEach((a) => {
+  a.addEventListener('pointerenter', () => ((hovered = a), slide()));
+  a.addEventListener('focus', () => ((hovered = a), slide()));
+  a.addEventListener('blur', () => ((hovered = null), slide()));
+});
+$('.links-main').addEventListener('pointerleave', () => ((hovered = null), slide()));
+
+// Drag anywhere along the timeline to scrub through the film.
+const timeline = $('.timeline');
+let drag = null;
+const seek = (e) => {
+  const b = timeline.getBoundingClientRect();
+  const y = clamp01((e.clientX - b.left) / b.width) * end;
+  if (lenis) lenis.scrollTo(y, { duration: 0.5, force: true });
+  else scrollTo(0, y);
+};
+timeline.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  stop();
+  drag = { x: e.clientX, moved: false, tick: !!e.target.closest('a') };
+});
+addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.moved && Math.abs(e.clientX - drag.x) < 5) return;
+  drag.moved = true;
+  root.classList.add('scrubbing');
+  seek(e);
+});
+for (const type of ['pointerup', 'pointercancel'])
+  addEventListener(type, (e) => {
+    if (drag && !drag.moved && !drag.tick && type === 'pointerup') seek(e);
+    if (drag?.moved) timeline.dataset.dragged = '1';
+    setTimeout(() => delete timeline.dataset.dragged, 0);
+    drag = null;
+    root.classList.remove('scrubbing');
+  });
+timeline.addEventListener('click', (e) => timeline.dataset.dragged && (e.preventDefault(), e.stopPropagation()), true);
+timeline.addEventListener('dragstart', (e) => e.preventDefault());
+
+// Full-screen menu on phones.
+const menu = $('.menu');
+$('.menu-open').addEventListener('click', () => {
+  stop();
+  menu.showModal();
+  lenis?.stop();
+});
+$('.menu-close').addEventListener('click', () => menu.close());
+menu.addEventListener('close', () => lenis?.isStopped && lenis.start());
+$$('a', menu).forEach((a) =>
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    lenis?.start();
+    menu.close();
+    const target = $(a.hash);
+    lenis ? lenis.scrollTo(target, { duration: 1.8, force: true }) : target.scrollIntoView();
+  }),
+);
 addEventListener('scroll', follow, { passive: true });
 const watch = new ResizeObserver(() => {
   measure();
@@ -130,12 +196,12 @@ function stop() {
   if (!reel) return;
   reel = 0;
   root.classList.remove('playing');
-  $('.play span').textContent = 'Play';
+  $('.play').setAttribute('aria-label', 'Play the film');
 }
 async function play() {
   const mine = (reel = Date.now());
   root.classList.add('playing');
-  $('.play span').textContent = 'Stop';
+  $('.play').setAttribute('aria-label', 'Stop');
   const glide = (y, duration, easing) => new Promise((done) => lenis.scrollTo(y, { duration, easing, force: true, onComplete: done }));
   const cut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   if (scrollY > end - 40) lenis.scrollTo(0, { immediate: true });
@@ -186,8 +252,7 @@ function openHero() {
     gsap
       .timeline({ delay: 1 })
       .from(chars, { ...unfocused, duration: 2.2, ease: 'power3.out', stagger: { each: 0.09, from: 'center' }, clearProps: 'filter' }, 0)
-      .from('[data-hero]', { opacity: 0, filter: 'blur(8px)', duration: 1.4, ease: 'power2.out', stagger: 0.28, clearProps: 'filter' }, 1.1)
-      .add(follow, 2.6);
+      .from('[data-hero]', { opacity: 0, filter: 'blur(8px)', duration: 1.4, ease: 'power2.out', stagger: 0.28, clearProps: 'filter' }, 1.1);
   });
 }
 
@@ -209,7 +274,7 @@ function reveals() {
   // Words drift out of focus before the set comes apart.
   $$('.project .pin').forEach((pin) => {
     const scene = pin.closest('.stop');
-    gsap.to(pin.children, { opacity: 0, filter: 'blur(10px)', ease: 'power1.in', scrollTrigger: { trigger: scene, start: 'bottom 98%', end: 'bottom 58%', scrub: 0.3 } });
+    gsap.to([$('.copy', pin), $('.subtitle span', pin)], { opacity: 0, filter: 'blur(10px)', ease: 'power1.in', scrollTrigger: { trigger: scene, start: 'bottom 98%', end: 'bottom 58%', scrub: 0.3 } });
   });
 
   // Body text follows line by line, then the legend and buttons.
@@ -222,7 +287,8 @@ function reveals() {
           scrollTrigger: { trigger: el.closest('.stop'), start: 'top -14%', toggleActions: 'play none none reverse' },
         }),
     });
-    gsap.from($$('[data-rise]', el.closest('.copy')), {
+    const words = [...$$('[data-rise]', el.closest('.copy')), $('.subtitle', el.closest('.pin'))].filter(Boolean);
+    gsap.from(words, {
       opacity: 0, y: 26, duration: 0.8, ease: 'power3.out', stagger: 0.12, delay: 0.25,
       scrollTrigger: { trigger: el.closest('.stop'), start: 'top -14%', toggleActions: 'play none none reverse' },
     });
@@ -284,7 +350,7 @@ chips.forEach((chip) =>
 
 /* ---------- pointer ---------- */
 
-const ndc = (e) => [(e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2];
+const ndc = (e) => [(e.clientX / innerWidth) * 2 - 1, 1 - ((e.clientY - frame.top) / frame.height) * 2];
 const solid = (t) => t.closest?.('a, button, label, h1, h2, h3, p, li, .bar');
 
 if (fine && !calm) {

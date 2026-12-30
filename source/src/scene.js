@@ -205,9 +205,10 @@ export function createStage(host, { still = false, quality = 2, locked = false }
     for (const k in form.from) s[k] = lerp(form.from[k], form.to[k], t);
     const tan = Math.tan(rad(form.to.lens / 2));
     if (wide) {
-      s.d *= 1.2 * Math.max(1, 1.6 / camera.aspect); // room for the letterbox
+      s.d *= Math.max(1, 1.7 / camera.aspect) * (form.side ? 1.07 : 1);
       s.x = form.side * (form.x || 0.46);
-      s.v = (form.v || 0) * (still ? 1 : 1 - t);
+      // Lift models a little to leave the subtitle its own space.
+      s.v = form.side ? 0.1 : (form.v || 0) * (still ? 1 : 1 - t);
     } else {
       const [top, bottom] = rooms[i] || [0.08, 0.55];
       const tall = Math.max(0.16, bottom - top);

@@ -35,27 +35,43 @@
 
     <header class="bar top">
       <a class="name" href="#top" data-magnet>Aman Kumar</a>
-      <nav aria-label="Main">
-        <a class="line" href="#work">Work</a>
-        <a class="line" href="#more">More</a>
-        <a class="line" href="#about">About</a>
-        <a class="line" href="#contact">Contact</a>
+      <nav class="links-main" aria-label="Main">
+        <i class="block" aria-hidden="true"></i>
+        <a href="#work">Work</a>
+        <a href="#more">More</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
       <fieldset class="grades">
-        <legend class="sr">Color grade</legend>
+        <legend class="sr">Color theme</legend>
         <label title="Night"><input type="radio" name="grade" value="night" /><i></i><span class="sr">Night</span></label>
         <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><i></i><span class="sr">Darkroom</span></label>
         <label title="Dusk"><input type="radio" name="grade" value="dusk" /><i></i><span class="sr">Dusk</span></label>
       </fieldset>
+      <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
     </header>
 
-    <div class="bar bottom">
-      <nav class="timeline" aria-label="Scenes">
-        <div class="played" aria-hidden="true"></div>
-          <!--ticks-->
+    <dialog class="menu" aria-label="Menu">
+      <button class="menu-close" type="button">Close</button>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#more">More projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <p class="caption" aria-hidden="true"></p>
-      <button class="play" type="button" data-play hidden><i aria-hidden="true"></i><span>Play</span></button>
+      <nav class="menu-scenes" aria-label="Featured projects">
+        <!--scenes-->
+      </nav>
+    </dialog>
+
+    <div class="bar bottom">
+      <button class="play" type="button" data-play aria-label="Play the film" hidden><i aria-hidden="true"></i></button>
+      <nav class="timeline" aria-label="Scenes">
+        <div class="track" aria-hidden="true"><div class="played"></div></div>
+          <!--ticks-->
+        <i class="playhead" aria-hidden="true"></i>
+      </nav>
+      <p class="scene" aria-hidden="true">Opening</p>
     </div>
 
     <main>
@@ -64,12 +80,12 @@
           <div class="copy">
             <h1 class="big" data-hero-title>Aman Kumar</h1>
             <p class="tagline" data-hero>Small, sharp software that runs on your own machine.</p>
+            <p class="intro" data-hero>I'm a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
             <div class="foot" data-hero>
               <button class="key hot" type="button" data-play data-magnet hidden>Play the film</button>
               <a class="key" href="#work" data-magnet>Browse the work</a>
             </div>
           </div>
-          <p class="subtitle" data-hero>I'm a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
         </div>
       </section>
 

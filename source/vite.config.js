@@ -20,7 +20,7 @@ const work = () =>
                 <span class="stack">${esc(p.stack)}</span>
               </div>
             </div>
-            <p class="subtitle" data-subtitle>${esc(p.model)}</p>
+            <p class="subtitle"><span>${esc(p.model)}</span></p>
           </div>
         </section>`,
     )
@@ -49,6 +49,8 @@ const ticks = () =>
     .map(([id, name]) => `<a href="#${id}" data-tick="${id}"><span>${esc(name)}</span></a>`)
     .join('\n          ');
 
+const scenes = () => featured.map((p) => `<a href="#${p.id}">${esc(p.name)}</a>`).join('\n        ');
+
 export default defineConfig({
   base: './',
   publicDir: false,
@@ -59,7 +61,7 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler: (html) =>
-          html.replace('<!--work-->', work).replace('<!--list-->', list).replace('<!--filters-->', filters).replace('<!--ticks-->', ticks),
+          html.replace('<!--work-->', work).replace('<!--list-->', list).replace('<!--filters-->', filters).replace('<!--ticks-->', ticks).replace('<!--scenes-->', scenes),
       },
     },
   ],
