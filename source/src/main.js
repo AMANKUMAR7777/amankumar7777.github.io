@@ -175,7 +175,7 @@ const letters = (el, onSplit) =>
   SplitText.create(el, { type: 'lines,words,chars', wordsClass: 'word', charsClass: 'char', autoSplit: true, onSplit });
 
 // Titles arrive the way a lens finds focus: thin and blurred, then solid and sharp.
-const unfocused = { fontWeight: 100, opacity: 0, filter: 'blur(18px)' };
+const unfocused = { fontWeight: 300, opacity: 0, filter: 'blur(18px)' };
 
 function openHero() {
   let done = false;
