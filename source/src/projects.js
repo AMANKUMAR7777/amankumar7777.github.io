@@ -6,17 +6,17 @@ export const featured = [
   {
     id: 'honelm', name: 'HoneLM', side: 'left', stack: 'Python, Ollama', code: gh('HoneLM'),
     text: 'Makes small language models check their own work. On my 80-case benchmark, Llama 3.2 1B went from 70% correct to 92.5% with no fine-tuning. The extra checking makes each answer take about 1.7 times as long.',
-    model: 'All 80 test cases. The six orange ones are still wrong.',
+    model: 'All 80 test cases. The six glowing ones are still wrong.',
   },
   {
     id: 'lumenquill', name: 'Lumenquill', side: 'right', stack: 'Rust', code: gh('lumenquill'),
     text: 'A chess engine built on Reckless 0.9.0. I changed how the search uses memory and how it manages the clock, so it keeps to its deadline from the very first pass.',
-    model: 'A king, and one line of play in orange. The engine keeps a compact line like this for every opening move it searches.',
+    model: 'A king, and one line of play lit up. The engine keeps a compact line like this for every opening move it searches.',
   },
   {
     id: 'billet', name: 'Billet', side: 'left', stack: 'JavaScript, Python, LoRA and QLoRA', code: gh('billet-llm-trainer'),
     text: 'Fine-tune small open models on your own GPU or CPU. Drop in a dataset, pick a model and watch the loss curve live. The 4-bit mode is tested on 4 GB graphics cards.',
-    model: 'The block is the frozen model. The orange strips are the LoRA adapter, the only part that gets trained.',
+    model: 'The block is the frozen model. The glowing strips are the LoRA adapter, the only part that gets trained.',
   },
   {
     id: 'glsl-stress', name: 'GLSL Stress', side: 'right', stack: 'JavaScript, WebGL, GLSL', code: gh('GLSL-Stress'), demo: 'https://glsl-stress.vercel.app',
@@ -26,7 +26,7 @@ export const featured = [
   {
     id: 'paper-drive', name: 'Paper Drive Storage', side: 'left', stack: 'Python', code: gh('PDS-Paper-Drive-Storage-'),
     text: 'Stores files on printed paper, up to about 550 KB on one A4 page. Eight colors carry three bits per cell, and error correction recovers the file from a smudged or crooked scan.',
-    model: 'One printed page. The orange corners let the decoder find the sheet and flatten it.',
+    model: 'One printed page. The glowing corners let the decoder find the sheet and flatten it.',
   },
   {
     id: 'gigapixelcam', name: 'GigapixelCam', side: 'right', stack: 'Dart, Flutter, Android', code: gh('gigapixel-camera'),
@@ -36,12 +36,12 @@ export const featured = [
   {
     id: 'pi-cpu-gpu', name: 'Pi CPU vs GPU', side: 'left', stack: 'Rust, WGSL compute shaders', code: gh('pi-cpu-gpu'),
     text: 'A race between processor and graphics card to work out hexadecimal digits of π. Each digit can be found without the ones before it, so the graphics card can work on thousands at once.',
-    model: 'The first 620 hex digits of π. Taller bars are bigger digits, and every F is orange.',
+    model: 'The first 620 hex digits of π. Taller bars are bigger digits, and every F glows.',
   },
   {
     id: 'siftai', name: 'SiftAI', side: 'right', stack: 'Python, Ollama', code: gh('SiftAI'),
     text: 'Sorts a messy folder by what is inside the files, using a model on your own computer. You see every move before it happens, you can undo the batch, and nothing is ever deleted.',
-    model: 'Loose files above, sorted folders below. Follow the orange ones.',
+    model: 'Loose files above, sorted folders below. Follow the glowing ones.',
   },
 ];
 

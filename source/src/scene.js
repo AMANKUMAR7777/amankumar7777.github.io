@@ -1,389 +1,474 @@
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, InstancedBufferGeometry,
-  ShaderMaterial, DataTexture, RGBAFormat, FloatType, NearestFilter, Color, Vector2, Vector3, Matrix4, Raycaster,
+  WebGLRenderer, WebGLRenderTarget, Scene, PerspectiveCamera, OrthographicCamera, Mesh, Points, BoxGeometry, PlaneGeometry,
+  BufferGeometry, BufferAttribute, InstancedBufferGeometry, ShaderMaterial, DataTexture, DepthTexture, RGBAFormat, FloatType,
+  HalfFloatType, UnsignedIntType, NearestFilter, LinearFilter, Color, Vector2, Vector3, Vector4, Matrix4, Raycaster,
+  DoubleSide, AdditiveBlending, NoBlending,
 } from 'three';
-import { FORMS, COLS, ROWS, COUNT, LIGHT_DIR, bake } from './forms.js';
-
-const vertex = /* glsl */ `
-precision highp float;
-precision highp sampler2D;
-uniform sampler2D uPos, uLook, uOpen;
-uniform int uFrom, uTo;
-uniform float uMix, uIntro, uTime, uWave, uStill;
-uniform vec3 uRayO, uRayD;
-uniform float uTouch, uShock;
-uniform vec3 uShockO, uShockD;
-varying vec3 vN, vNLocal, vCube, vOpen, vWorld;
-varying vec4 vLook;
-varying float vAo, vDepth, vLift;
-
-float hash(float n) { return fract(sin(n * 78.233) * 43758.5453); }
-mat3 turn(vec3 k, float a) {
-  float s = sin(a), c = cos(a), t = 1. - c;
-  return mat3(t*k.x*k.x+c, t*k.x*k.y+s*k.z, t*k.x*k.z-s*k.y,
-              t*k.x*k.y-s*k.z, t*k.y*k.y+c, t*k.y*k.z+s*k.x,
-              t*k.x*k.z+s*k.y, t*k.y*k.z-s*k.x, t*k.z*k.z+c);
-}
-void main() {
-  int id = gl_InstanceID;
-  ivec2 at = ivec2(id % ${COLS}, id / ${COLS});
-  ivec2 a = at + ivec2(0, uFrom * ${ROWS});
-  ivec2 b = at + ivec2(0, uTo * ${ROWS});
-  vec4 A = texelFetch(uPos, a, 0), B = texelFetch(uPos, b, 0);
-
-  float n = float(id);
-  float h = hash(n + 1.), h2 = hash(n + 9.7), h3 = hash(n + 23.1);
-  vec3 dir = normalize(vec3(h, h2, h3) - .5 + 1e-3);
-
-  // Staggered flight: each cube leaves a little after the one above it.
-  float wait = mix(n / ${COUNT}., h, .45) * .5;
-  float t = uStill > .5 ? uMix : smoothstep(wait, wait + .5, uMix);
-  float air = sin(3.14159 * t) * (1. - uStill);
-  vec3 p = mix(A.xyz, B.xyz, t);
-  float size = mix(A.w, B.w, t) * (1. - .3 * air);
-  p += dir * air * (3. + 9. * h2);
-  float swirl = air * (.35 + .5 * h);
-  p.xz = mat2(cos(swirl), sin(swirl), -sin(swirl), cos(swirl)) * p.xz;
-  float spin = air * (2. + 5. * h3);
-
-  // First load: the pieces fly in and lock together.
-  float inWait = mix(n / ${COUNT}., h2, .35) * .6;
-  float e = 1. - pow(1. - clamp((uIntro - inWait) / .4, 0., 1.), 3.);
-  p += dir * (1. - e) * (18. + 26. * h);
-  size *= e;
-  spin += (1. - e) * 5. * h3;
-
-  // The project list sits on a slow swell.
-  p.y += uWave * (sin(p.x * .07 + uTime * .5) * 1.9 + sin(p.z * .1 - uTime * .38 + p.x * .03) * 1.7);
-
-  // The pointer pushes cubes away from the line of sight.
-  vec3 v = p - uRayO;
-  vec3 perp = v - uRayD * dot(v, uRayD);
-  float d = length(perp);
-  float push = smoothstep(7.5, 0., d) * uTouch;
-  p += (perp / max(d, .4)) * push * (2.6 + 2.5 * h) - uRayD * push * (1. + 3. * h2);
-  spin += push * (1.2 + h3);
-
-  // A click sends a ring through the model.
-  vec3 sv = p - uShockO;
-  vec3 sp = sv - uShockD * dot(sv, uShockD);
-  float sd = length(sp);
-  float ring = exp(-pow((sd - uShock * 46.) / 4.5, 2.)) * (1. - uShock) * step(.001, uShock);
-  p += (sp / max(sd, .5)) * ring * 3.5 + dir * ring * 5.5 * h;
-  spin += ring * 2.6 * h2;
-  vLift = max(push, ring);
-
-  mat3 R = turn(dir, spin);
-  vec4 world = modelMatrix * vec4(p + R * position * size, 1.);
-  vec4 view = viewMatrix * world;
-  gl_Position = projectionMatrix * view;
-
-  vCube = position * 2.;
-  vNLocal = normal;
-  vN = mat3(modelMatrix) * R * normal;
-  vLook = mix(texelFetch(uLook, a, 0), texelFetch(uLook, b, 0), t);
-  vec4 o = mix(texelFetch(uOpen, a, 0), texelFetch(uOpen, b, 0), t);
-  float loose = clamp(max(air, max(push, ring)) * 1.4 + (1. - e), 0., 1.);
-  vOpen = o.xyz * (1. - loose);
-  vAo = mix(o.w, .85, loose);
-  vLook.w = mix(vLook.w, 1., loose * .8);
-  vDepth = -view.z;
-  vWorld = world.xyz;
-}`;
-
-const fragment = /* glsl */ `
-precision highp float;
-uniform vec3 uBg, uClay, uAccent, uLight, uEye;
-uniform float uNight, uDim, uFar;
-varying vec3 vN, vNLocal, vCube, vOpen, vWorld;
-varying vec4 vLook;
-varying float vAo, vDepth, vLift;
-
-void main() {
-  // Round the edges in the shader instead of adding geometry.
-  vec3 c = abs(vCube);
-  vec3 flat_ = 1. - abs(vNLocal);
-  float px = max(fwidth(vCube.x), max(fwidth(vCube.y), fwidth(vCube.z)));
-  float w = max(.16, px * 1.5);
-  vec3 k = smoothstep(1. - w, 1., c) * flat_;
-  float crisp = 1. - smoothstep(.25, .7, px);
-  vec3 N = normalize(vN);
-  float edge = max(k.x, max(k.y, k.z)) * crisp;
-
-  vec3 V = normalize(uEye - vWorld);
-  float ao = clamp(vAo * .85 + dot(vNLocal, vOpen) * 1.25 + .12, 0., 1.);
-  ao = ao * ao * (3. - 2. * ao);
-  float key = max(dot(N, uLight), 0.) * mix(vLook.w, 1., .06);
-  float sky = N.y * .5 + .5;
-  float rim = pow(1. - max(dot(N, V), 0.), 3.);
-  float spec = pow(max(dot(N, normalize(uLight + V)), 0.), 26.) * vLook.w;
-
-  float hot = smoothstep(.35, .9, vLook.x);
-  vec3 clay = uClay * mix(vLook.y, 1., .1);
-
-  vec3 day = clay * (mix(.5, .74, sky) * mix(.5, 1., ao) + key * .46);
-  day = min(day, vec3(1.)) * (1. - edge * .13) + spec * .05;
-  vec3 dayHot = uAccent * (mix(.74, .92, sky) * mix(.66, 1., ao) + key * .36) * (1. - edge * .12);
-  day = mix(day, dayHot, hot);
-  day += uAccent * vLook.z * .2 * (1. - hot);
-
-  vec3 night = clay * (mix(.16, .34, sky) * mix(.3, 1., ao) + key * .62 + rim * .3);
-  night += edge * .09 * ao + spec * .14;
-  vec3 nightHot = uAccent * (.82 + .3 * ao + .25 * key) + edge * .1;
-  night = mix(night, nightHot, hot);
-  night += uAccent * vLook.z * .95 * (1. - hot);
-
-  vec3 col = mix(day, night, uNight);
-  float fog = smoothstep(uFar * .92, uFar * 1.75, vDepth);
-  col = mix(col, uBg, clamp(max(fog, uDim), 0., 1.));
-  gl_FragColor = vec4(col, 1.);
-}`;
+import { FORMS, COLS, ROWS, COUNT, bake } from './forms.js';
+import * as glsl from './shaders.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
-const FOV = 26;
-const VIEW = 60; // world units visible top to bottom
-const DIST = VIEW / 2 / Math.tan((FOV * Math.PI) / 360);
+const rad = (d) => (d * Math.PI) / 180;
 
-export function createStage(host, { still = false } = {}) {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  let ratio = Math.min(window.devicePixelRatio || 1, 1.75);
-  renderer.setPixelRatio(ratio);
-  renderer.setClearColor(0x000000, 0); // the page background shows through
+export function createStage(host, { still = false, quality = 2, locked = false } = {}) {
+  const renderer = new WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+  renderer.autoClear = false;
   host.append(renderer.domElement);
+  if (!renderer.getContext().getExtension('EXT_color_buffer_float')) {
+    renderer.dispose();
+    renderer.domElement.remove();
+    throw new Error('This browser cannot render to float textures.');
+  }
+
+  /* ---------- models ---------- */
 
   const F = FORMS.length;
-  const data = {
-    pos: new Float32Array(COUNT * 4 * F),
-    look: new Float32Array(COUNT * 4 * F),
-    open: new Float32Array(COUNT * 4 * F),
-  };
-  const textures = Object.fromEntries(
-    Object.entries(data).map(([key, array]) => {
-      const t = new DataTexture(array, COLS, ROWS * F, RGBAFormat, FloatType);
-      t.minFilter = t.magFilter = NearestFilter;
-      return [key, t];
-    }),
-  );
-  const upload = () => Object.values(textures).forEach((t) => (t.needsUpdate = true));
-
+  const data = { pos: new Float32Array(COUNT * 4 * F), look: new Float32Array(COUNT * 4 * F), open: new Float32Array(COUNT * 4 * F) };
+  const tex = {};
+  for (const key in data) {
+    tex[key] = new DataTexture(data[key], COLS, ROWS * F, RGBAFormat, FloatType);
+    tex[key].minFilter = tex[key].magFilter = NearestFilter;
+  }
+  const upload = () => Object.values(tex).forEach((t) => (t.needsUpdate = true));
   bake(0, data);
-  let baked = 1;
   upload();
+  let baked = 1;
+  let ready = false;
+  let dirty = true;
   const bakeNext = () => {
     if (baked < F) {
       bake(baked++, data);
       setTimeout(bakeNext, 16);
     } else {
       upload();
-      ready = true;
-      dirty = true;
+      ready = dirty = true;
     }
   };
-  let ready = false;
-  let dirty = true;
 
-  const uniforms = {
-    uPos: { value: textures.pos }, uLook: { value: textures.look }, uOpen: { value: textures.open },
-    uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 },
-    uIntro: { value: still ? 1 : 0 }, uTime: { value: 0 }, uWave: { value: 0 }, uStill: { value: still ? 1 : 0 },
-    uRayO: { value: new Vector3(0, 0, 500) }, uRayD: { value: new Vector3(0, 0, -1) }, uTouch: { value: 0 },
-    uShock: { value: 0 }, uShockO: { value: new Vector3() }, uShockD: { value: new Vector3(0, 0, -1) },
-    uBg: { value: new Color() }, uClay: { value: new Color() }, uAccent: { value: new Color() },
-    uLight: { value: new Vector3(...LIGHT_DIR) }, uEye: { value: new Vector3(0, 0, DIST) },
-    uNight: { value: 0 }, uDim: { value: 0 }, uFar: { value: DIST },
+  /* ---------- render targets ---------- */
+
+  const target = (options) => new WebGLRenderTarget(4, 4, { type: HalfFloatType, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false, ...options });
+  const deep = (options) => {
+    const rt = target({ depthBuffer: true, ...options });
+    rt.depthTexture = new DepthTexture(4, 4, UnsignedIntType);
+    rt.depthTexture.minFilter = rt.depthTexture.magFilter = NearestFilter;
+    return rt;
+  };
+  const picture = deep({ samples: quality > 1 ? 4 : 0 });
+  const mirror = target({ depthBuffer: true });
+  const shadow = deep({ minFilter: NearestFilter, magFilter: NearestFilter });
+  const SHADOW = quality > 1 ? 1536 : 1024;
+  shadow.setSize(SHADOW, SHADOW);
+  const beam = target();
+  const beam2 = target();
+  const focus = target();
+  const glow = [target(), target(), target(), target()];
+  const glowUp = [target(), target(), target()];
+  const streak = [target(), target()];
+
+  /* ---------- scene ---------- */
+
+  const camera = new PerspectiveCamera(32, 1, 2, 700);
+  const lamp = new PerspectiveCamera(44, 1, 30, 260);
+
+  const light = {
+    uShadow: { value: shadow.depthTexture }, uLampM: { value: new Matrix4() }, uLampP: { value: new Vector3() }, uLampD: { value: new Vector3() },
+    uLampOn: { value: 1 }, uKey: { value: new Color() }, uHaze: { value: new Color() }, uGround: { value: new Color() }, uAccent: { value: new Color() },
+    uEye: { value: new Vector3() }, uTime: { value: 0 }, uTexel: { value: 1 / SHADOW }, uFogK: { value: 0.0052 },
+  };
+  const move = {
+    uPos: { value: tex.pos }, uLook: { value: tex.look }, uOpen: { value: tex.open },
+    uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uIntro: { value: still ? 1 : 0 }, uWave: { value: 0 }, uStill: { value: still ? 1 : 0 },
+    uRayO: { value: new Vector3(0, 0, 900) }, uRayD: { value: new Vector3(0, 0, -1) }, uTouch: { value: 0 },
+    uShock: { value: 0 }, uShockO: { value: new Vector3() }, uShockD: { value: new Vector3(0, 0, -1) }, uFlip: { value: 1 },
   };
 
   const box = new BoxGeometry(1, 1, 1);
-  const geometry = new InstancedBufferGeometry();
-  geometry.index = box.index;
-  geometry.setAttribute('position', box.attributes.position);
-  geometry.setAttribute('normal', box.attributes.normal);
-  geometry.instanceCount = COUNT;
-
-  const cubes = new Mesh(geometry, new ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms }));
+  const cubeGeo = new InstancedBufferGeometry();
+  cubeGeo.index = box.index;
+  cubeGeo.setAttribute('position', box.attributes.position);
+  cubeGeo.setAttribute('normal', box.attributes.normal);
+  cubeGeo.instanceCount = COUNT;
+  const cubeMat = new ShaderMaterial({ vertexShader: glsl.cubeVertex, fragmentShader: glsl.cubeFragment, uniforms: { ...move, ...light }, side: DoubleSide });
+  const shadowMat = new ShaderMaterial({ vertexShader: glsl.cubeVertex, fragmentShader: glsl.nothing, uniforms: { ...move, ...light }, side: DoubleSide });
+  const cubes = new Mesh(cubeGeo, cubeMat);
   cubes.frustumCulled = false;
-  const group = new Group();
-  group.add(cubes);
-  const scene = new Scene();
-  scene.add(group);
-  const camera = new PerspectiveCamera(FOV, 1, 10, 600);
-  camera.position.z = DIST;
 
+  const floor = new Mesh(
+    new PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2),
+    new ShaderMaterial({ vertexShader: glsl.floorVertex, fragmentShader: glsl.floorFragment, uniforms: { ...light, uMirror: { value: mirror.texture }, uSize: { value: new Vector2() }, uWet: { value: 1 } } }),
+  );
+  floor.frustumCulled = false;
+
+  const sky = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({ vertexShader: glsl.skyVertex, fragmentShader: glsl.skyFragment, uniforms: { ...light, uInv: { value: new Matrix4() } }, depthWrite: false, depthTest: false }));
+  sky.frustumCulled = false;
+  sky.renderOrder = -1;
+
+  const DUST = 420;
+  const motes = new Float32Array(DUST * 3).map((_, i) => (i % 3 === 1 ? Math.random() * 58 : (Math.random() - 0.5) * 130));
+  const dustGeo = new BufferGeometry();
+  dustGeo.setAttribute('position', new BufferAttribute(motes, 3));
+  const dust = new Points(dustGeo, new ShaderMaterial({ vertexShader: glsl.dustVertex, fragmentShader: glsl.dustFragment, uniforms: { ...light, uFocus: { value: 80 }, uAperture: { value: 1 }, uH: { value: 800 } }, blending: AdditiveBlending, depthWrite: false, transparent: true }));
+  dust.frustumCulled = false;
+  dust.visible = !still;
+
+  const world = new Scene();
+  world.add(sky, floor, cubes, dust);
+
+  /* ---------- lens and film passes ---------- */
+
+  const flat = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new Mesh(new PlaneGeometry(2, 2));
+  quad.frustumCulled = false;
+  const screen = new Scene();
+  screen.add(quad);
+  const pass = (fragmentShader, uniforms) => new ShaderMaterial({ vertexShader: glsl.screenVertex, fragmentShader, uniforms, depthTest: false, depthWrite: false, blending: NoBlending });
+  const tx = () => ({ value: null });
+  const lens = { uDepth: { value: picture.depthTexture }, uNearFar: { value: new Vector2(camera.near, camera.far) } };
+  const beamPass = pass(glsl.beam, { ...light, ...lens, uInv: { value: new Matrix4() }, uFrame: { value: 0 }, uSteps: { value: 22 }, uReach: { value: 100 } });
+  const softPass = pass(glsl.soften, { uTex: tx(), uStep: { value: new Vector2() } });
+  const focusPass = pass(glsl.focus, { ...lens, uTex: { value: picture.texture }, uBeam: tx(), uHaze: light.uHaze, uStep: { value: new Vector2() }, uFocus: { value: 80 }, uAperture: { value: 1 }, uTaps: { value: 40 } });
+  const downPass = pass(glsl.down, { uTex: tx(), uStep: { value: new Vector2() }, uFirst: { value: 0 } });
+  const upPass = pass(glsl.up, { uTex: tx(), uAdd: tx(), uStep: { value: new Vector2() } });
+  const streakPass = pass(glsl.streak, { uTex: tx(), uStep: { value: 0 } });
+  const filmPass = pass(glsl.film, {
+    ...lens, uTex: { value: picture.texture }, uSoft: { value: focus.texture }, uBeam: tx(), uGlow: { value: glowUp[0].texture }, uStreak: { value: streak[1].texture },
+    uFocus: focusPass.uniforms.uFocus, uAperture: focusPass.uniforms.uAperture, uHaze: light.uHaze, uGround: light.uGround, uAccent: light.uAccent,
+    uTime: { value: 0 }, uSize: { value: new Vector2() }, uSide: { value: 0 }, uLow: { value: 0 }, uExpose: { value: 1 }, uDim: { value: 0 },
+  });
+  const draw = (material, rt) => {
+    quad.material = material;
+    renderer.setRenderTarget(rt);
+    renderer.render(screen, flat);
+  };
+
+  /* ---------- sizing ---------- */
+
+  let ratio = Math.min(window.devicePixelRatio || 1, quality > 1 ? 1.5 : 1.25);
   let wide = true;
-  let viewW = 100;
+  let size = new Vector2();
   function resize() {
     const w = host.clientWidth;
     const h = host.clientHeight;
+    if (!w || !h) return;
+    renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
+    renderer.getDrawingBufferSize(size);
+    const set = (rt, k) => rt.setSize(Math.max(2, Math.round(size.x / k)), Math.max(2, Math.round(size.y / k)));
+    set(picture, 1);
+    set(mirror, 2);
+    set(beam, 3);
+    set(beam2, 3);
+    set(focus, 2);
+    glow.forEach((rt, i) => set(rt, 4 << i));
+    glowUp.forEach((rt, i) => set(rt, 4 << i));
+    set(streak[0], 8);
+    set(streak[1], 8);
+    floor.material.uniforms.uSize.value.copy(size);
+    filmPass.uniforms.uSize.value.copy(size);
+    dust.material.uniforms.uH.value = size.y;
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    viewW = VIEW * camera.aspect;
     wide = w >= 900 && camera.aspect > 1;
     dirty = true;
   }
   new ResizeObserver(resize).observe(host);
   resize();
 
-  // Colors come from CSS so the page and the scene always match.
-  const shades = { bg: new Color(), clay: new Color(), accent: new Color(), night: 0 };
-  function theme(night, instant) {
+  /* ---------- color grade, read from CSS so page and picture match ---------- */
+
+  const grade = { uKey: new Color(), uHaze: new Color(), uGround: new Color(), uAccent: new Color() };
+  function theme(instant) {
     const css = getComputedStyle(document.documentElement);
-    // The empty color space keeps values as written: the shader works in display color.
-    const read = (name) => new Color().setStyle(css.getPropertyValue(name).trim(), '');
-    shades.bg = read('--ground');
-    shades.clay = read('--clay');
-    shades.accent = read('--accent');
-    shades.night = night ? 1 : 0;
-    if (instant || still) {
-      uniforms.uBg.value.copy(shades.bg);
-      uniforms.uClay.value.copy(shades.clay);
-      uniforms.uAccent.value.copy(shades.accent);
-      uniforms.uNight.value = shades.night;
+    const names = { uKey: '--light', uHaze: '--haze', uGround: '--ground', uAccent: '--accent' };
+    for (const u in names) {
+      grade[u].set(css.getPropertyValue(names[u]).trim());
+      if (instant || still) light[u].value.copy(grade[u]);
     }
     dirty = true;
   }
 
-  const state = { at: 0, goal: 0, local: 0, spin: 0, spinV: 0, tilt: 0, tiltV: 0, px: 0, py: 0, touch: 0, touchGoal: 0, shock: 0 };
+  /* ---------- camera ---------- */
+
+  const state = { at: 0, goal: 0, spin: 0, spinV: 0, tilt: 0, px: 0, py: 0, touch: 0, touchGoal: 0, shock: 0, held: false };
+  let rolls = FORMS.map(() => 0);
+  const rollNow = FORMS.map(() => 0);
+  let rooms = [];
   const pointer = new Vector2(9, 9);
   const ray = new Raycaster();
-  const inverse = new Matrix4();
 
-  function toLocalRay(o, d) {
-    ray.setFromCamera(pointer, camera);
-    inverse.copy(group.matrixWorld).invert();
-    o.copy(ray.ray.origin).applyMatrix4(inverse);
-    d.copy(ray.ray.direction).transformDirection(inverse);
-  }
-
-  let rooms = [];
-  function place(form) {
-    const field = form.dim > 0;
+  // Where the camera is within one shot, u from 0 to 1.
+  function shot(i, u) {
+    const form = FORMS[i];
+    const t = still ? (i ? 1 : 0) : ease(u);
+    const s = {};
+    for (const k in form.from) s[k] = lerp(form.from[k], form.to[k], t);
+    const tan = Math.tan(rad(form.to.lens / 2));
     if (wide) {
-      const fit = field ? 1 : Math.min(1, viewW / 104);
-      return { x: form.side * viewW * 0.225, y: form.y, s: form.scale * fit, yaw: form.yaw };
+      s.d *= 1.2 * Math.max(1, 1.6 / camera.aspect); // room for the letterbox
+      s.x = form.side * (form.x || 0.46);
+      s.v = (form.v || 0) * (still ? 1 : 1 - t);
+    } else {
+      const [top, bottom] = rooms[i] || [0.08, 0.55];
+      const tall = Math.max(0.16, bottom - top);
+      const need = form.dim ? form.to.d : Math.max(54 / (2 * tan * camera.aspect), 52 / (2 * tan * tall));
+      s.d *= need / form.to.d;
+      s.x = 0;
+      s.v = form.dim ? 0 : 1 - (top + bottom);
+      if (!form.dim) s.y = lerp(s.y, form.to.y, 0.6);
     }
-    if (field) return { x: 0, y: form.y, s: 0.8, yaw: form.yaw };
-    // Stacked layout: fit the model between the header and the text below it.
-    const [top, bottom] = rooms[form.stop] || [0.08, 0.55];
-    const tall = Math.max(9, (bottom - top) * VIEW);
-    const fit = Math.min((viewW * 0.84) / 44, tall / 50) * (form.narrow || 1);
-    return { x: 0, y: VIEW / 2 - top * VIEW - tall / 2, s: form.scale * fit, yaw: form.yaw };
+    s.la = form.light[0];
+    s.le = form.light[1];
+    s.f = form.f * (wide ? 1 : 0.6);
+    s.side = wide ? form.side : 0;
+    s.dim = form.dim || 0;
+    s.wave = form.wave || 0;
+    s.lift = form.lift || 0;
+    // The focus puller finds the subject as the shot settles.
+    s.pull = still ? 0 : (1 - ease(Math.min(1, u / 0.3))) * -0.16;
+    return s;
   }
 
+  const eye = new Vector3();
+  const look = new Vector3();
+  const at = (az, el, d, out) => out.set(Math.sin(rad(az)) * Math.cos(rad(el)) * d, Math.sin(rad(el)) * d, Math.cos(rad(az)) * Math.cos(rad(el)) * d);
+
+  function frameCamera(s, time) {
+    const sway = still ? 0 : 1;
+    const az = s.az + (state.px * 5 + Math.sin(time * 0.31) * 0.5 + Math.sin(time * 0.83) * 0.14) * sway + state.spin;
+    const el = Math.max(0.6, s.el - (state.py * 2.4 - Math.sin(time * 0.43) * 0.22) * sway + state.tilt);
+    look.set(0, s.y, 0);
+    at(az, el, s.d, eye).add(look);
+    eye.y = Math.max(1.4, eye.y);
+    camera.position.copy(eye);
+    camera.fov = s.lens;
+    camera.updateProjectionMatrix();
+    camera.up.set(Math.sin(time * 0.27) * 0.004 * sway, 1, 0);
+    camera.lookAt(look);
+    // Slide the frame, not the camera, to leave room for text.
+    camera.projectionMatrix.elements[8] = -s.x;
+    camera.projectionMatrix.elements[9] = -s.v;
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    camera.updateMatrixWorld();
+
+    at(s.la, s.le, 118, lamp.position);
+    lamp.position.y += 16;
+    lamp.lookAt(0, 16, 0);
+    lamp.updateMatrixWorld();
+    light.uLampM.value.multiplyMatrices(lamp.projectionMatrix, lamp.matrixWorldInverse);
+    light.uLampP.value.copy(lamp.position);
+    light.uLampD.value.set(0, 16, 0).sub(lamp.position).normalize();
+    light.uEye.value.copy(eye);
+  }
+
+  /* ---------- the loop ---------- */
+
+  const inv = new Matrix4();
   let last = performance.now();
   let slow = 0;
   let frames = 0;
-  function frame(now) {
-    requestAnimationFrame(frame);
+  let clock = 0;
+
+  function castRay(o, d) {
+    ray.setFromCamera(pointer, camera);
+    o.copy(ray.ray.origin);
+    o.y -= cubes.position.y;
+    d.copy(ray.ray.direction);
+  }
+
+  function render(now) {
+    requestAnimationFrame(render);
     const real = (now - last) / 1000;
     last = now;
+    if (document.hidden) return;
     const dt = Math.min(real, 0.05);
-
     const goal = ready ? state.goal : 0;
+
     if (still) {
       const snap = Math.round(goal);
       if (snap !== state.at) dirty = true;
       state.at = snap;
       if (!dirty) return;
     } else {
-      state.at = lerp(state.at, goal, 1 - Math.exp(-dt * 7));
+      state.at = lerp(state.at, goal, 1 - Math.exp(-dt * 6));
       if (Math.abs(goal - state.at) < 0.0004) state.at = goal;
-    }
-
-    const i = Math.min(F - 1, Math.floor(state.at));
-    const j = Math.min(F - 1, i + 1);
-    const m = state.at - i;
-    const A = place(FORMS[i]);
-    const B = place(FORMS[j]);
-    const t = ease(m);
-    uniforms.uFrom.value = i;
-    uniforms.uTo.value = j;
-    uniforms.uMix.value = m;
-    uniforms.uDim.value = lerp(FORMS[i].dim || 0, FORMS[j].dim || 0, t);
-    uniforms.uWave.value = still ? 0 : lerp(FORMS[i].wave || 0, FORMS[j].wave || 0, t);
-
-    if (!still) {
-      uniforms.uTime.value += dt;
-      const k = 1 - Math.exp(-dt * 6);
-      uniforms.uBg.value.lerp(shades.bg, k);
-      uniforms.uClay.value.lerp(shades.clay, k);
-      uniforms.uAccent.value.lerp(shades.accent, k);
-      uniforms.uNight.value = lerp(uniforms.uNight.value, shades.night, k);
-      if (uniforms.uIntro.value < 1) uniforms.uIntro.value = Math.min(1, uniforms.uIntro.value + dt / 2.4);
+      rolls.forEach((u, i) => (rollNow[i] = lerp(rollNow[i], u, 1 - Math.exp(-dt * 5))));
+      clock += dt;
+      const k = 1 - Math.exp(-dt * 5);
+      for (const u in grade) light[u].value.lerp(grade[u], k);
+      if (move.uIntro.value < 1) move.uIntro.value = Math.min(1, move.uIntro.value + dt / 3.4);
       if (!state.held) {
         state.spin += state.spinV * dt;
-        state.tilt += state.tiltV * dt;
-      }
-      state.spinV *= Math.exp(-dt * 2.4);
-      state.tiltV *= Math.exp(-dt * 2.4);
-      if (!state.held) {
-        // Settle on the nearest full turn so the model ends up facing its good side.
-        const home = Math.round(state.spin / (Math.PI * 2)) * Math.PI * 2;
+        state.spinV *= Math.exp(-dt * 2.6);
+        const home = Math.round(state.spin / 360) * 360;
         state.spin = lerp(state.spin, home, 1 - Math.exp(-dt * 0.9));
         state.tilt = lerp(state.tilt, 0, 1 - Math.exp(-dt * 1.4));
       }
-      const soft = 1 - Math.exp(-dt * 4);
+      const soft = 1 - Math.exp(-dt * 2.6);
       state.px = lerp(state.px, Math.abs(pointer.x) > 1 ? 0 : pointer.x, soft);
       state.py = lerp(state.py, Math.abs(pointer.y) > 1 ? 0 : pointer.y, soft);
       state.touch = lerp(state.touch, state.touchGoal, 1 - Math.exp(-dt * 7));
     }
 
-    const flat = 1 - lerp(FORMS[i].dim ? 1 : 0, FORMS[j].dim ? 1 : 0, t);
-    const sway = still ? 0 : Math.sin(uniforms.uTime.value * 0.35) * 0.06;
-    group.position.set(lerp(A.x, B.x, t), lerp(A.y, B.y, t), 0);
-    group.scale.setScalar(lerp(A.s, B.s, t));
-    group.rotation.set(
-      lerp(FORMS[i].pitch, FORMS[j].pitch, t) - state.py * 0.1 * flat + state.tilt * flat,
-      lerp(A.yaw, B.yaw, t) + (state.px * 0.22 + sway + state.local * 0.55 + state.spin) * flat,
-      0,
-    );
-    group.updateMatrixWorld();
+    const i = Math.min(F - 1, Math.floor(state.at));
+    const j = Math.min(F - 1, i + 1);
+    const m = state.at - i;
+    const t = ease(m);
+    const A = shot(i, rollNow[i]);
+    const B = shot(j, rollNow[j]);
+    const s = {};
+    for (const key in A) s[key] = lerp(A[key], B[key], t);
+    // Dolly back while the set is rebuilt, then settle into the next shot.
+    s.d *= 1 + Math.sin(Math.PI * m) * 0.22;
 
-    toLocalRay(uniforms.uRayO.value, uniforms.uRayD.value);
-    uniforms.uTouch.value = state.touch;
+    move.uFrom.value = i;
+    move.uTo.value = j;
+    move.uMix.value = m;
+    move.uWave.value = s.wave;
+    cubes.position.y = s.lift;
+    light.uTime.value = clock;
+    light.uLampOn.value = lerp(0.12, 1, ease(Math.min(1, move.uIntro.value * 1.6))) * (1 - s.dim * 0.55);
+    // Haze scales with the shot, so far cameras on phones still see the set.
+    light.uFogK.value = 0.0052 * Math.min(1, 125 / s.d);
+    beamPass.uniforms.uReach.value = s.d;
+    frameCamera(s, clock);
+
+    if (!still) castRay(move.uRayO.value, move.uRayD.value);
+    move.uTouch.value = state.touch;
     if (state.shock > 0) {
-      state.shock = Math.min(1, state.shock + dt / 1.5);
-      uniforms.uShock.value = 1 - (1 - state.shock) ** 2;
-      if (state.shock === 1) state.shock = uniforms.uShock.value = 0;
+      state.shock = Math.min(1, state.shock + dt / 1.6);
+      move.uShock.value = 1 - (1 - state.shock) ** 2;
+      if (state.shock === 1) state.shock = move.uShock.value = 0;
     }
 
-    renderer.render(scene, camera);
+    const focal = s.d * (1 + s.pull);
+    const wideOpen = s.f * (1 + Math.sin(Math.PI * m) * 1.2);
+    focusPass.uniforms.uFocus.value = focal;
+    focusPass.uniforms.uAperture.value = wideOpen;
+    dust.material.uniforms.uFocus.value = focal;
+    dust.material.uniforms.uAperture.value = wideOpen;
+
+    // Shadows, then the floor's reflection, then the picture itself.
+    floor.visible = sky.visible = false;
+    const motesOn = dust.visible;
+    dust.visible = false;
+    cubes.material = shadowMat;
+    renderer.setRenderTarget(shadow);
+    renderer.clear();
+    renderer.render(world, lamp);
+    cubes.material = cubeMat;
+    renderer.setRenderTarget(mirror);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    if (quality > 0) {
+      move.uFlip.value = -1;
+      renderer.render(world, camera);
+      move.uFlip.value = 1;
+    }
+    floor.visible = sky.visible = true;
+    dust.visible = motesOn;
+    inv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert();
+    sky.material.uniforms.uInv.value.copy(inv);
+    renderer.setRenderTarget(picture);
+    renderer.clear();
+    renderer.render(world, camera);
+
+    // Light through haze.
+    beamPass.uniforms.uInv.value.copy(inv);
+    beamPass.uniforms.uFrame.value = still ? 0 : (beamPass.uniforms.uFrame.value + 1) % 64;
+    draw(beamPass, beam);
+    softPass.uniforms.uTex.value = beam.texture;
+    softPass.uniforms.uStep.value.set(1 / beam.width, 0);
+    draw(softPass, beam2);
+    softPass.uniforms.uTex.value = beam2.texture;
+    softPass.uniforms.uStep.value.set(0, 1 / beam.height);
+    draw(softPass, beam);
+    focusPass.uniforms.uBeam.value = filmPass.uniforms.uBeam.value = beam.texture;
+
+    // Depth of field, bloom and the horizontal lens streak.
+    focusPass.uniforms.uStep.value.set(1 / size.x, 1 / size.y);
+    draw(focusPass, focus);
+    let from = focus;
+    glow.forEach((rt, n) => {
+      downPass.uniforms.uTex.value = from.texture;
+      downPass.uniforms.uStep.value.set(1 / from.width, 1 / from.height);
+      downPass.uniforms.uFirst.value = n === 0 ? 1 : 0;
+      draw(downPass, rt);
+      from = rt;
+    });
+    for (let n = 2; n >= 0; n--) {
+      const small = n === 2 ? glow[3] : glowUp[n + 1];
+      upPass.uniforms.uTex.value = small.texture;
+      upPass.uniforms.uAdd.value = glow[n].texture;
+      upPass.uniforms.uStep.value.set(1 / small.width, 1 / small.height);
+      draw(upPass, glowUp[n]);
+    }
+    streakPass.uniforms.uTex.value = glow[1].texture;
+    streakPass.uniforms.uStep.value = 1.5 / streak[0].width;
+    draw(streakPass, streak[0]);
+    streakPass.uniforms.uTex.value = streak[0].texture;
+    streakPass.uniforms.uStep.value = 7 / streak[0].width;
+    draw(streakPass, streak[1]);
+
+    const film = filmPass.uniforms;
+    film.uTime.value = still ? 0 : Math.floor(clock * 24);
+    film.uSide.value = s.side;
+    film.uLow.value = wide ? 0 : 1;
+    film.uDim.value = s.dim;
+    film.uExpose.value = 1.06;
+    draw(filmPass, null);
     dirty = false;
 
-    // Drop resolution on slow machines rather than dropping frames.
-    if (++frames > 40 && !document.hidden) {
-      slow = real > 0.027 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 45 && ratio > 0.8) {
-        ratio = Math.max(0.8, ratio * 0.8);
-        renderer.setPixelRatio(ratio);
-        resize();
+    // On slow machines, give up resolution before frames.
+    if (!locked && !still && ++frames > 50) {
+      slow = real > 0.028 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 40) {
         slow = 0;
+        if (ratio > 0.7) {
+          ratio = Math.max(0.7, ratio * 0.8);
+          resize();
+        } else if (quality > 0) {
+          quality = 0;
+          focusPass.uniforms.uTaps.value = 18;
+          beamPass.uniforms.uSteps.value = 10;
+        }
       }
     }
+    if (frames === 1 || still) onFirst?.();
   }
 
+  let onFirst;
   renderer.domElement.addEventListener('webglcontextlost', (e) => e.preventDefault());
   renderer.domElement.addEventListener('webglcontextrestored', () => {
     upload();
-    dirty = true;
+    resize();
   });
+  if (quality < 2) {
+    focusPass.uniforms.uTaps.value = 24;
+    beamPass.uniforms.uSteps.value = 14;
+  }
 
   return {
-    start() {
-      last = performance.now();
-      requestAnimationFrame(frame);
-      setTimeout(bakeNext, still ? 0 : 300);
+    // Resolves once the first frame is on screen.
+    start: () =>
+      new Promise((done) => {
+        onFirst = () => (done(), (onFirst = null));
+        last = performance.now();
+        frames = 0;
+        requestAnimationFrame(render);
+        setTimeout(bakeNext, still ? 0 : 200);
+      }),
+    replay() {
+      if (!still) move.uIntro.value = 0;
     },
     theme,
-    // Free space for each stop, as [top, bottom] fractions of the screen height.
     rooms(list) {
       rooms = list;
       dirty = true;
     },
-    scrollTo(goal, local) {
+    scrollTo(goal, progress) {
       state.goal = goal;
-      state.local = local;
+      rolls = progress;
     },
     point(x, y, on) {
       pointer.set(x, y);
@@ -394,19 +479,18 @@ export function createStage(host, { still = false } = {}) {
     },
     drag(dx, dy) {
       if (still) return;
-      state.spin += dx * 0.006;
-      state.tilt = Math.max(-0.7, Math.min(0.9, state.tilt + dy * 0.004));
-      state.spinV = Math.max(-5, Math.min(5, dx * 0.12));
-      state.tiltV = dy * 0.05;
+      state.spin -= dx * 0.28;
+      state.tilt = Math.max(-20, Math.min(45, state.tilt + dy * 0.14));
+      state.spinV = Math.max(-220, Math.min(220, -dx * 6));
     },
     shock(x, y) {
       if (still) return;
       pointer.set(x, y);
-      toLocalRay(uniforms.uShockO.value, uniforms.uShockD.value);
+      castRay(move.uShockO.value, move.uShockD.value);
       state.shock = 0.001;
     },
     get debug() {
-      return { ...state, ready, ratio };
+      return { ...state, ready, ratio, quality, frames };
     },
   };
 }

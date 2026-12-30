@@ -16,24 +16,39 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const clamp01 = (n) => Math.min(1, Math.max(0, n));
 
-/* ---------- 3D scene, loaded after the text is readable ---------- */
+/* ---------- color grade ---------- */
 
 let stage = null;
-import('./scene.js')
+const picks = $$('[name=grade]');
+picks.forEach((input) => {
+  input.checked = input.value === root.dataset.grade;
+  input.addEventListener('change', () => {
+    root.dataset.grade = input.value;
+    stage?.theme();
+    try {
+      localStorage.setItem('grade', input.value);
+    } catch {}
+  });
+});
+
+/* ---------- 3D scene ---------- */
+
+const hash = location.hash;
+const small = Math.min(innerWidth, innerHeight) < 700 || (navigator.hardwareConcurrency || 8) < 4;
+const rolling = import('./scene.js')
   .then(({ createStage }) => {
-    stage = createStage($('#stage'), { still: calm });
-    stage.theme(root.dataset.lights === 'off', true);
+    stage = createStage($('#stage'), { still: calm, quality: small && hash !== '#debug' ? 1 : 2, locked: hash === '#debug' });
+    stage.theme(true);
     measure();
     follow();
-    stage.start();
-    root.classList.add('scene');
-    if (import.meta.env.DEV || location.hash === '#debug') window.stage = stage;
+    if (import.meta.env.DEV || hash === '#debug') window.stage = stage;
+    return stage.start();
   })
   .catch((err) => console.warn('3D scene unavailable, showing the page without it.', err));
 
 /* ---------- scroll ---------- */
 
-const lenis = calm ? null : new Lenis({ lerp: 0.11, anchors: true });
+const lenis = calm ? null : new Lenis({ lerp: 0.085, anchors: { duration: 1.8 } });
 if (lenis) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -41,39 +56,59 @@ if (lenis) {
 }
 
 const stops = $$('[data-stop]');
-const dots = $$('[data-dot]');
-const work = $('#work');
+const ticks = $$('[data-tick]');
+const played = $('.played');
 const navLinks = $$('.top nav a');
 let marks = [];
+let end = 1;
 
 function measure() {
   marks = stops.map((el) => ({ top: el.getBoundingClientRect().top + scrollY, height: el.offsetHeight, id: el.id }));
-  const head = $('.top').offsetHeight / innerHeight;
+  end = Math.max(1, root.scrollHeight - innerHeight);
+  ticks.forEach((t, i) => (t.style.left = `${1.5 + 97 * Math.min(1, marks[i].top / end)}%`));
+  const head = $('.bar.top').offsetHeight;
   stage?.rooms(
     stops.map((el) => {
-      const copy = $('.pin .copy', el);
-      if (!copy) return [head, 0.6];
-      const below = parseFloat(getComputedStyle(copy.parentElement).paddingBottom);
-      return [head, 1 - (copy.offsetHeight + below) / innerHeight - 0.025];
+      const pin = $('.pin', el);
+      if (!pin) return [0.1, 0.62];
+      const bar = Math.min(head, innerHeight * 0.12) / innerHeight;
+      const words = Math.min(...[...pin.children].map((c) => c.offsetTop));
+      return [bar, words / innerHeight - 0.015];
     }),
   );
 }
 
-// Each boundary between sections drives one rebuild of the model.
+// Each boundary between scenes rebuilds the set. Inside a scene, scrolling moves the camera.
 function follow() {
   if (!marks.length) measure();
   const vh = innerHeight;
   let goal = 0;
-  for (let i = 1; i < marks.length; i++) goal += clamp01(((scrollY - (marks[i].top - vh)) / vh - 0.1) / 0.78);
-  const now = marks[Math.round(goal)];
-  const local = now ? Math.min(0.5, Math.max(-0.5, (scrollY + vh / 2 - now.top) / now.height - 0.5)) : 0;
-  stage?.scrollTo(goal, local);
+  for (let i = 1; i < marks.length; i++) goal += clamp01(((scrollY - (marks[i].top - vh)) / vh - 0.06) / 0.86);
+  stage?.scrollTo(goal, marks.map((m) => clamp01((scrollY - m.top + vh * 0.12) / Math.max(1, m.height - vh * 0.9))));
 
-  const id = now?.id;
-  dots.forEach((d) => d.classList.toggle('here', d.dataset.dot === id));
-  const inWork = dots.some((d) => d.dataset.dot === id);
-  $('.dots').classList.toggle('on', inWork);
+  const here = Math.round(goal);
+  const id = marks[here]?.id;
+  ticks.forEach((t, i) => {
+    t.classList.toggle('here', i === here);
+    t.classList.toggle('done', i < here);
+  });
+  played.style.scale = `${0.015 + 0.97 * clamp01(scrollY / end)} 1`;
+  const m = marks[here];
+  const settled = Math.abs(goal - here) < 0.02 && (here || scrollY < vh * 0.5) && scrollY > m.top - vh * 0.02;
+  caption(settled ? id : '');
+  const inWork = here > 0 && here < 9;
   navLinks.forEach((a) => a.classList.toggle('here', a.hash === `#${id}` || (a.hash === '#work' && inWork)));
+}
+
+// Subtitles cut in once a shot has settled, and out before the next one.
+const captionEl = $('.caption');
+let spoken = '';
+function caption(id) {
+  if (id === spoken || (!root.classList.contains('shown') && !calm)) return;
+  spoken = id;
+  const text = (id && $(`#${id} .subtitle`)?.textContent) || '';
+  gsap.killTweensOf(captionEl);
+  gsap.timeline().to(captionEl, { opacity: 0, duration: captionEl.textContent ? 0.2 : 0 }).add(() => (captionEl.textContent = text)).to(captionEl, { opacity: text ? 1 : 0, duration: 0.3 });
 }
 addEventListener('scroll', follow, { passive: true });
 const watch = new ResizeObserver(() => {
@@ -86,58 +121,96 @@ ScrollTrigger.addEventListener('refresh', () => {
   follow();
 });
 
-/* ---------- light switch ---------- */
+/* ---------- play the page as a film ---------- */
 
-const lights = $('#lights');
-function setLights(on, instant) {
-  root.dataset.lights = on ? 'on' : 'off';
-  lights.setAttribute('aria-checked', on);
-  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--ground').trim();
-  stage?.theme(!on, instant);
+let reel = 0;
+const playButtons = $$('[data-play]');
+if (lenis) playButtons.forEach((b) => (b.hidden = false));
+function stop() {
+  if (!reel) return;
+  reel = 0;
+  root.classList.remove('playing');
+  $('.play span').textContent = 'Play';
 }
-setLights(root.dataset.lights !== 'off', true);
-lights.addEventListener('click', () => {
-  const on = root.dataset.lights === 'off';
-  setLights(on);
-  try {
-    localStorage.setItem('lights', on ? 'on' : 'off');
-  } catch {}
-});
+async function play() {
+  const mine = (reel = Date.now());
+  root.classList.add('playing');
+  $('.play span').textContent = 'Stop';
+  const glide = (y, duration, easing) => new Promise((done) => lenis.scrollTo(y, { duration, easing, force: true, onComplete: done }));
+  const cut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  if (scrollY > end - 40) lenis.scrollTo(0, { immediate: true });
+  for (const m of marks) {
+    const out = m.top + m.height - innerHeight;
+    if (out < scrollY - 20) continue;
+    if (m.top > scrollY) await glide(m.top, 3.4, cut);
+    if (reel !== mine) return;
+    if (m.id === 'more') await glide(m.top + innerHeight * 0.5, 4, (t) => t);
+    else if (out > scrollY + 10) await glide(out, 6.5, (t) => t);
+    else await new Promise((done) => setTimeout(done, 3000));
+    if (reel !== mine) return;
+  }
+  stop();
+}
+playButtons.forEach((b) =>
+  b.addEventListener('click', () => {
+    if (reel) {
+      stop();
+      lenis.scrollTo(scrollY, { immediate: true });
+    } else play();
+  }),
+);
+for (const type of ['wheel', 'touchmove', 'keydown'])
+  addEventListener(type, (e) => {
+    if (type === 'keydown' && (e.key === 'Tab' || (e.target.closest?.('[data-play]') && /^( |Enter)$/.test(e.key)))) return;
+    if (reel) {
+      stop();
+      lenis.scrollTo(scrollY, { immediate: true });
+    }
+  }, { passive: true });
 
 /* ---------- reveals ---------- */
-
-const NARROW = '"wdth" 50';
 
 // Lines are fixed before letters change width, so a title never re-wraps mid-reveal.
 const letters = (el, onSplit) =>
   SplitText.create(el, { type: 'lines,words,chars', wordsClass: 'word', charsClass: 'char', autoSplit: true, onSplit });
 
+// Titles arrive the way a lens finds focus: narrow and blurred, then wide and sharp.
+const unfocused = { fontVariationSettings: '"wdth" 96', opacity: 0, filter: 'blur(18px)' };
+
 function openHero() {
-  let played = false;
+  let done = false;
   letters($('[data-hero-title]'), ({ chars }) => {
-    if (played) return;
-    played = true;
+    if (done) return;
+    done = true;
     root.classList.add('shown');
     gsap
-      .timeline({ delay: 0.15 })
-      .from(chars, { fontVariationSettings: NARROW, duration: 1, ease: 'expo.out', stagger: 0.022 }, 0)
-      .from(chars, { opacity: 0, y: '0.5em', duration: 0.7, ease: 'power3.out', stagger: 0.022 }, 0)
-      .from('[data-hero]', { opacity: 0, y: 28, duration: 0.9, ease: 'power3.out', stagger: 0.12 }, 0.75);
+      .timeline({ delay: 1.5 })
+      .from(chars, { ...unfocused, duration: 2.2, ease: 'power3.out', stagger: { each: 0.09, from: 'center' }, clearProps: 'filter' }, 0)
+      .from('[data-hero]', { opacity: 0, filter: 'blur(8px)', duration: 1.4, ease: 'power2.out', stagger: 0.28, clearProps: 'filter' }, 1.1)
+      .add(follow, 2.6);
   });
 }
 
 function reveals() {
-  // Titles stretch open letter by letter, tied to the scrollbar.
+  // The opening title drifts out of focus as the camera pushes past it.
+  gsap.to('.hero .copy', { opacity: 0, filter: 'blur(14px)', scale: 1.14, ease: 'power1.in', scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=62%', scrub: 0.4 } });
+
   $$('[data-title]').forEach((el) =>
     letters(el, ({ chars }) =>
       gsap.from(chars, {
-        fontVariationSettings: NARROW, opacity: 0, y: '0.7em', rotateX: -80, transformOrigin: '50% 100%', ease: 'power2.out', stagger: 0.07,
+        ...unfocused, ease: 'power2.out', stagger: 0.07,
         scrollTrigger: el.closest('.pin')
-          ? { trigger: el.closest('.stop'), start: 'top 62%', end: 'top 4%', scrub: 0.5 }
-          : { trigger: el, start: 'top 95%', end: 'top 45%', scrub: 0.5 },
+          ? { trigger: el.closest('.stop'), start: 'top 16%', end: 'top -26%', scrub: 0.6 }
+          : { trigger: el, start: 'top 92%', end: 'top 50%', scrub: 0.5 },
       }),
     ),
   );
+
+  // Words drift out of focus before the set comes apart.
+  $$('.project .pin').forEach((pin) => {
+    const scene = pin.closest('.stop');
+    gsap.to(pin.children, { opacity: 0, filter: 'blur(10px)', ease: 'power1.in', scrollTrigger: { trigger: scene, start: 'bottom 98%', end: 'bottom 58%', scrub: 0.3 } });
+  });
 
   // Body text follows line by line, then the legend and buttons.
   $$('[data-lines]').forEach((el) => {
@@ -146,12 +219,12 @@ function reveals() {
       onSplit: (self) =>
         gsap.from(self.lines, {
           yPercent: 105, duration: 0.9, ease: 'power3.out', stagger: 0.08,
-          scrollTrigger: { trigger: el.closest('.stop'), start: 'top 28%', toggleActions: 'play none none reverse' },
+          scrollTrigger: { trigger: el.closest('.stop'), start: 'top -14%', toggleActions: 'play none none reverse' },
         }),
     });
     gsap.from($$('[data-rise]', el.closest('.copy')), {
       opacity: 0, y: 26, duration: 0.8, ease: 'power3.out', stagger: 0.12, delay: 0.25,
-      scrollTrigger: { trigger: el.closest('.stop'), start: 'top 28%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: el.closest('.stop'), start: 'top -14%', toggleActions: 'play none none reverse' },
     });
   });
 
@@ -171,14 +244,16 @@ function reveals() {
   });
 }
 
-document.fonts.ready.then(() => {
+const patience = new Promise((done) => setTimeout(done, 4000));
+Promise.all([document.fonts.ready, Promise.race([rolling, patience])]).then(() => {
   if (!calm) {
+    stage?.replay();
     openHero();
     reveals();
   }
   ScrollTrigger.refresh();
   // Land correctly when the page is opened on a section link.
-  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const target = hash.length > 1 && document.getElementById(hash.slice(1));
   if (target) lenis ? lenis.scrollTo(target, { immediate: true, force: true }) : target.scrollIntoView();
 });
 
@@ -210,7 +285,7 @@ chips.forEach((chip) =>
 /* ---------- pointer ---------- */
 
 const ndc = (e) => [(e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2];
-const solid = (t) => t.closest?.('a, button, h1, h2, h3, p, li, header');
+const solid = (t) => t.closest?.('a, button, label, h1, h2, h3, p, li, .bar');
 
 if (fine && !calm) {
   const cursor = $('#cursor');
@@ -222,7 +297,7 @@ if (fine && !calm) {
     cx(e.clientX);
     cy(e.clientY);
     cursor.classList.add('on');
-    cursor.classList.toggle('link', !!e.target.closest?.('a, button'));
+    cursor.classList.toggle('link', !!e.target.closest?.('a, button, label'));
     if (grab) {
       stage?.drag(e.clientX - grab.x, e.clientY - grab.y);
       grab.moved += Math.hypot(e.clientX - grab.x, e.clientY - grab.y);
@@ -268,8 +343,8 @@ if (fine && !calm) {
     const ry = gsap.quickTo(el, 'rotationY', { duration: 0.8, ease: 'power3' });
     el.closest('.pin').addEventListener('pointermove', (e) => {
       const [x, y] = ndc(e);
-      rx(y * 3);
-      ry(x * 4.5);
+      rx(y * 2);
+      ry(x * 3);
     });
   });
 } else if (!calm) {

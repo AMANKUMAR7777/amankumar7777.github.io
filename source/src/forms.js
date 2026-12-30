@@ -1,19 +1,11 @@
 // Every model on the site is a list of small cubes.
 // A form returns cubes as [x, y, z, accent(0|1), shade(0..1), size].
-// bake() turns that list into texture rows, with ambient occlusion, soft
-// shadows and accent glow worked out once so the shader stays cheap.
+// bake() turns that list into texture rows, with ambient occlusion and accent
+// glow worked out once so the shader stays cheap.
 
 export const COLS = 128;
 export const ROWS = 72;
 export const COUNT = COLS * ROWS;
-
-const LIGHT = norm([0.5, 0.9, 0.62]);
-export const LIGHT_DIR = LIGHT;
-
-function norm(v) {
-  const l = Math.hypot(...v);
-  return v.map((n) => n / l);
-}
 
 function random(seed) {
   let a = seed >>> 0;
@@ -227,7 +219,7 @@ function digits() {
   return out;
 }
 
-// SiftAI: loose files above, sorted folders below. One category is orange.
+// SiftAI: loose files above, sorted folders below. One category glows.
 function sorted() {
   const r = random(90);
   const out = [];
@@ -275,22 +267,25 @@ function moon() {
   return out;
 }
 
-/* ---------- order, look and camera for each stop on the page ---------- */
+/* ---------- the shot list ---------- */
 
-// side: -1 left, 1 right. yaw/pitch in radians. dim fades toward the page color.
+// One shot per stop on the page. The camera moves from `from` to `to` as you scroll.
+//   az, el: angle around and above the model, in degrees   d: distance   y: height it looks at
+//   lens: field of view   side: where the model sits in frame (-1 left, 0 center, 1 right)
+//   light: [angle, height] of the spotlight, in degrees    f: aperture, higher is blurrier
 export const FORMS = [
-  { make: mark, side: 1, scale: 1.06, yaw: -0.5, pitch: 0.12, y: 0 },
-  { make: cases, side: 1, scale: 0.96, yaw: -0.55, pitch: 0.92, y: 0, narrow: 0.86 },
-  { make: chess, side: -1, scale: 0.96, yaw: 0.6, pitch: 0.42, y: 1 },
-  { make: lora, side: 1, scale: 0.98, yaw: -0.55, pitch: 0.24, y: 0 },
-  { make: sponge, side: -1, scale: 1.12, yaw: 0.68, pitch: 0.48, y: 0 },
-  { make: sheet, side: 1, scale: 0.94, yaw: -0.5, pitch: 0.16, y: 0 },
-  { make: frames, side: -1, scale: 0.8, yaw: 0.3, pitch: 0.14, y: 0 },
-  { make: digits, side: 1, scale: 1.06, yaw: -0.4, pitch: 0.62, y: 1 },
-  { make: sorted, side: -1, scale: 0.94, yaw: 0.5, pitch: 0.4, y: -1 },
-  { make: field, side: 0, scale: 1, yaw: 0, pitch: 0.3, y: -21, dim: 0.8, wave: 1 },
-  { make: moon, side: 1, scale: 1.02, yaw: -0.35, pitch: 0.06, y: 0 },
-  { make: mark, side: 1, scale: 0.98, yaw: -0.85, pitch: 0.2, y: 0 },
+  { make: mark, side: 0, v: 0.24, light: [198, 36], f: 0.9, from: { az: -20, el: 2, d: 134, y: 21, lens: 30 }, to: { az: 12, el: 7, d: 92, y: 21, lens: 30 } },
+  { make: cases, side: 1, x: 0.56, light: [214, 30], f: 1.3, from: { az: -52, el: 11, d: 44, y: 4, lens: 34 }, to: { az: -26, el: 38, d: 90, y: 1, lens: 34 } },
+  { make: chess, side: -1, light: [150, 36], f: 1.1, from: { az: 10, el: 3, d: 44, y: 30, lens: 32 }, to: { az: 38, el: 21, d: 96, y: 17, lens: 32 } },
+  { make: lora, side: 1, light: [222, 38], f: 1, from: { az: -62, el: 3, d: 58, y: 18, lens: 34 }, to: { az: -26, el: 9, d: 92, y: 18, lens: 34 } },
+  { make: sponge, side: -1, light: [168, 40], f: 1.2, from: { az: 4, el: 4, d: 38, y: 14, lens: 40 }, to: { az: 40, el: 24, d: 82, y: 13, lens: 32 } },
+  { make: sheet, side: 1, light: [216, 34], f: 1.2, from: { az: -46, el: 8, d: 40, y: 38, lens: 32 }, to: { az: -20, el: 6, d: 114, y: 23.5, lens: 32 } },
+  { make: frames, side: -1, light: [160, 36], f: 0.9, from: { az: 42, el: 3, d: 54, y: 13, lens: 36 }, to: { az: 12, el: 7, d: 100, y: 13, lens: 34 } },
+  { make: digits, side: 1, light: [200, 26], f: 1.4, from: { az: -30, el: 5, d: 42, y: 8, lens: 40 }, to: { az: 6, el: 30, d: 78, y: 5, lens: 34 } },
+  { make: sorted, side: -1, light: [150, 42], f: 1, from: { az: 16, el: 1.5, d: 62, y: 33, lens: 34 }, to: { az: 34, el: 13, d: 104, y: 21, lens: 32 } },
+  { make: field, side: 0, light: [184, 14], f: 0.8, from: { az: -6, el: 9, d: 78, y: 8, lens: 36 }, to: { az: 8, el: 13, d: 78, y: 8, lens: 36 }, dim: 0.62, wave: 1, base: 1 },
+  { make: moon, side: 1, light: [128, 44], f: 0.8, from: { az: -16, el: 1.5, d: 110, y: 25, lens: 32 }, to: { az: 6, el: 4, d: 92, y: 27, lens: 32 }, base: 31 },
+  { make: mark, side: 1, light: [208, 34], f: 1, from: { az: -44, el: 5, d: 78, y: 21, lens: 32 }, to: { az: -26, el: 3, d: 108, y: 22, lens: 32 } },
 ];
 FORMS.forEach((form, i) => (form.stop = i));
 
@@ -308,6 +303,9 @@ export function bake(index, target) {
       min[k] = Math.min(min[k], c[k]);
       max[k] = Math.max(max[k], c[k]);
     }
+  // Stand the model on the floor.
+  FORMS[index].lift = FORMS[index].base ?? unit / 2 - min[1];
+
   const pad = 4;
   const o = min.map((n) => Math.floor(n / unit) - pad);
   const s = max.map((n, k) => Math.ceil(n / unit) - o[k] + pad + 1);
@@ -354,7 +352,6 @@ export function bake(index, target) {
     look[p] = c[3] ? 1 : 0;
     look[p + 1] = c[4];
     look[p + 2] = l.glow;
-    look[p + 3] = l.sun;
     open[p] = l.dir[0];
     open[p + 1] = l.dir[1];
     open[p + 2] = l.dir[2];
@@ -384,24 +381,7 @@ export function bake(index, target) {
           }
           if (hot[q]) glow += w;
         }
-    let sun = 0;
-    const rays = 5;
-    for (let n = 0; n < rays; n++) {
-      const v = norm([LIGHT[0] + (r() - 0.5) * 0.24, LIGHT[1] + (r() - 0.5) * 0.24, LIGHT[2] + (r() - 0.5) * 0.24]);
-      let clear = 1;
-      for (let t = 1.7; t < 46; t += 0.9) {
-        const a = Math.round(x + v[0] * t);
-        const b = Math.round(y + v[1] * t);
-        const e = Math.round(z + v[2] * t);
-        if (a < 0 || b < 0 || e < 0 || a >= s[0] || b >= s[1] || e >= s[2]) break;
-        if (fill[at(a, b, e)]) {
-          clear = 0;
-          break;
-        }
-      }
-      sun += clear / rays;
-    }
-    return { ao: 1 - hit / total, dir: dir.map((n) => n / total), glow: Math.min(1, (glow / total) * 2.2), sun };
+    return { ao: 1 - hit / total, dir: dir.map((n) => n / total), glow: Math.min(1, (glow / total) * 2.2) };
   }
   return cubes.length;
 }

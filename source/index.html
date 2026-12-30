@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aman Kumar, developer</title>
     <meta name="description" content="Aman Kumar is a Class 11 student in India who builds local AI tools, Rust programs, shaders and hardware experiments." />
-    <meta name="theme-color" content="#cdd1d2" />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://amankumar7777.github.io/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.png" type="image/png" />
@@ -18,12 +18,11 @@
     <script>
       (function (d) {
         var saved;
-        try { saved = localStorage.getItem('lights'); } catch (e) {}
-        var off = saved ? saved === 'off' : matchMedia('(prefers-color-scheme: dark)').matches;
-        d.dataset.lights = off ? 'off' : 'on';
+        try { saved = localStorage.getItem('grade'); } catch (e) {}
+        d.dataset.grade = /^(night|darkroom|dusk)$/.test(saved) ? saved : 'night';
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           d.classList.add('motion');
-          setTimeout(function () { d.classList.add('shown'); }, 3500);
+          setTimeout(function () { d.classList.add('shown'); }, 6000);
         }
       })(document.documentElement);
     </script>
@@ -34,7 +33,7 @@
     <div id="stage" aria-hidden="true"></div>
     <div id="cursor" aria-hidden="true"></div>
 
-    <header class="top">
+    <header class="bar top">
       <a class="name" href="#top" data-magnet>Aman Kumar</a>
       <nav aria-label="Main">
         <a class="line" href="#work">Work</a>
@@ -42,25 +41,35 @@
         <a class="line" href="#about">About</a>
         <a class="line" href="#contact">Contact</a>
       </nav>
-      <button id="lights" class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights"><i></i></button>
+      <fieldset class="grades">
+        <legend class="sr">Color grade</legend>
+        <label title="Night"><input type="radio" name="grade" value="night" /><i></i><span class="sr">Night</span></label>
+        <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><i></i><span class="sr">Darkroom</span></label>
+        <label title="Dusk"><input type="radio" name="grade" value="dusk" /><i></i><span class="sr">Dusk</span></label>
+      </fieldset>
     </header>
 
-    <nav class="dots" aria-label="Featured projects">
-        <!--dots-->
-    </nav>
+    <div class="bar bottom">
+      <nav class="timeline" aria-label="Scenes">
+        <div class="played" aria-hidden="true"></div>
+          <!--ticks-->
+      </nav>
+      <p class="caption" aria-hidden="true"></p>
+      <button class="play" type="button" data-play hidden><i aria-hidden="true"></i><span>Play</span></button>
+    </div>
 
     <main>
       <section class="stop hero" id="top" data-stop>
         <div class="pin">
           <div class="copy">
-            <h1 class="big" data-hero-title>Small, sharp software that runs on your own machine.</h1>
-            <p class="text" data-hero>I'm Aman, a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
+            <h1 class="big" data-hero-title>Aman Kumar</h1>
+            <p class="tagline" data-hero>Small, sharp software that runs on your own machine.</p>
             <div class="foot" data-hero>
-              <a class="key hot" href="#work" data-magnet>See the work</a>
-              <a class="key" href="#contact" data-magnet>Get in touch</a>
+              <button class="key hot" type="button" data-play data-magnet hidden>Play the film</button>
+              <a class="key" href="#work" data-magnet>Browse the work</a>
             </div>
-            <p class="hint" data-hero>Drag the A to spin it. Click to knock it apart.</p>
           </div>
+          <p class="subtitle" data-hero>I'm a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
         </div>
       </section>
 

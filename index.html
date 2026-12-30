@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aman Kumar, developer</title>
     <meta name="description" content="Aman Kumar is a Class 11 student in India who builds local AI tools, Rust programs, shaders and hardware experiments." />
-    <meta name="theme-color" content="#cdd1d2" />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://amankumar7777.github.io/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.png" type="image/png" />
@@ -18,24 +18,23 @@
     <script>
       (function (d) {
         var saved;
-        try { saved = localStorage.getItem('lights'); } catch (e) {}
-        var off = saved ? saved === 'off' : matchMedia('(prefers-color-scheme: dark)').matches;
-        d.dataset.lights = off ? 'off' : 'on';
+        try { saved = localStorage.getItem('grade'); } catch (e) {}
+        d.dataset.grade = /^(night|darkroom|dusk)$/.test(saved) ? saved : 'night';
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           d.classList.add('motion');
-          setTimeout(function () { d.classList.add('shown'); }, 3500);
+          setTimeout(function () { d.classList.add('shown'); }, 6000);
         }
       })(document.documentElement);
     </script>
-    <script type="module" crossorigin src="./assets/index-DRFbhapk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CB9n2WsC.css">
+    <script type="module" crossorigin src="./assets/index-BPGc5IkO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-5G6VYnck.css">
   </head>
   <body>
     <a class="skip" href="#work">Skip to projects</a>
     <div id="stage" aria-hidden="true"></div>
     <div id="cursor" aria-hidden="true"></div>
 
-    <header class="top">
+    <header class="bar top">
       <a class="name" href="#top" data-magnet>Aman Kumar</a>
       <nav aria-label="Main">
         <a class="line" href="#work">Work</a>
@@ -43,32 +42,46 @@
         <a class="line" href="#about">About</a>
         <a class="line" href="#contact">Contact</a>
       </nav>
-      <button id="lights" class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights"><i></i></button>
+      <fieldset class="grades">
+        <legend class="sr">Color grade</legend>
+        <label title="Night"><input type="radio" name="grade" value="night" /><i></i><span class="sr">Night</span></label>
+        <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><i></i><span class="sr">Darkroom</span></label>
+        <label title="Dusk"><input type="radio" name="grade" value="dusk" /><i></i><span class="sr">Dusk</span></label>
+      </fieldset>
     </header>
 
-    <nav class="dots" aria-label="Featured projects">
-        <a href="#honelm" data-dot="honelm"><span>HoneLM</span></a>
-        <a href="#lumenquill" data-dot="lumenquill"><span>Lumenquill</span></a>
-        <a href="#billet" data-dot="billet"><span>Billet</span></a>
-        <a href="#glsl-stress" data-dot="glsl-stress"><span>GLSL Stress</span></a>
-        <a href="#paper-drive" data-dot="paper-drive"><span>Paper Drive Storage</span></a>
-        <a href="#gigapixelcam" data-dot="gigapixelcam"><span>GigapixelCam</span></a>
-        <a href="#pi-cpu-gpu" data-dot="pi-cpu-gpu"><span>Pi CPU vs GPU</span></a>
-        <a href="#siftai" data-dot="siftai"><span>SiftAI</span></a>
-    </nav>
+    <div class="bar bottom">
+      <nav class="timeline" aria-label="Scenes">
+        <div class="played" aria-hidden="true"></div>
+          <a href="#top" data-tick="top"><span>Opening</span></a>
+          <a href="#honelm" data-tick="honelm"><span>HoneLM</span></a>
+          <a href="#lumenquill" data-tick="lumenquill"><span>Lumenquill</span></a>
+          <a href="#billet" data-tick="billet"><span>Billet</span></a>
+          <a href="#glsl-stress" data-tick="glsl-stress"><span>GLSL Stress</span></a>
+          <a href="#paper-drive" data-tick="paper-drive"><span>Paper Drive Storage</span></a>
+          <a href="#gigapixelcam" data-tick="gigapixelcam"><span>GigapixelCam</span></a>
+          <a href="#pi-cpu-gpu" data-tick="pi-cpu-gpu"><span>Pi CPU vs GPU</span></a>
+          <a href="#siftai" data-tick="siftai"><span>SiftAI</span></a>
+          <a href="#more" data-tick="more"><span>More projects</span></a>
+          <a href="#about" data-tick="about"><span>About</span></a>
+          <a href="#contact" data-tick="contact"><span>Contact</span></a>
+      </nav>
+      <p class="caption" aria-hidden="true"></p>
+      <button class="play" type="button" data-play hidden><i aria-hidden="true"></i><span>Play</span></button>
+    </div>
 
     <main>
       <section class="stop hero" id="top" data-stop>
         <div class="pin">
           <div class="copy">
-            <h1 class="big" data-hero-title>Small, sharp software that runs on your own machine.</h1>
-            <p class="text" data-hero>I'm Aman, a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
+            <h1 class="big" data-hero-title>Aman Kumar</h1>
+            <p class="tagline" data-hero>Small, sharp software that runs on your own machine.</p>
             <div class="foot" data-hero>
-              <a class="key hot" href="#work" data-magnet>See the work</a>
-              <a class="key" href="#contact" data-magnet>Get in touch</a>
+              <button class="key hot" type="button" data-play data-magnet hidden>Play the film</button>
+              <a class="key" href="#work" data-magnet>Browse the work</a>
             </div>
-            <p class="hint" data-hero>Drag the A to spin it. Click to knock it apart.</p>
           </div>
+          <p class="subtitle" data-hero>I'm a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
         </div>
       </section>
 
@@ -79,13 +92,13 @@
             <div class="copy" data-tilt>
               <h2 id="honelm-title" class="big" data-title>HoneLM</h2>
               <p class="text" data-lines>Makes small language models check their own work. On my 80-case benchmark, Llama 3.2 1B went from 70% correct to 92.5% with no fine-tuning. The extra checking makes each answer take about 1.7 times as long.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>All 80 test cases. The six orange ones are still wrong.</span></p>
               <div class="foot" data-rise>
                 
                 <a class="key hot" href="https://github.com/AMANKUMAR7777/HoneLM" target="_blank" rel="noopener" aria-label="View the HoneLM code on GitHub" data-magnet>View the code</a>
                 <span class="stack">Python, Ollama</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>All 80 test cases. The six glowing ones are still wrong.</p>
           </div>
         </section>
         <section class="stop project" id="lumenquill" data-copy="right" data-stop aria-labelledby="lumenquill-title">
@@ -93,13 +106,13 @@
             <div class="copy" data-tilt>
               <h2 id="lumenquill-title" class="big long" data-title>Lumenquill</h2>
               <p class="text" data-lines>A chess engine built on Reckless 0.9.0. I changed how the search uses memory and how it manages the clock, so it keeps to its deadline from the very first pass.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>A king, and one line of play in orange. The engine keeps a compact line like this for every opening move it searches.</span></p>
               <div class="foot" data-rise>
                 
                 <a class="key hot" href="https://github.com/AMANKUMAR7777/lumenquill" target="_blank" rel="noopener" aria-label="View the Lumenquill code on GitHub" data-magnet>View the code</a>
                 <span class="stack">Rust</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>A king, and one line of play lit up. The engine keeps a compact line like this for every opening move it searches.</p>
           </div>
         </section>
         <section class="stop project" id="billet" data-copy="left" data-stop aria-labelledby="billet-title">
@@ -107,13 +120,13 @@
             <div class="copy" data-tilt>
               <h2 id="billet-title" class="big" data-title>Billet</h2>
               <p class="text" data-lines>Fine-tune small open models on your own GPU or CPU. Drop in a dataset, pick a model and watch the loss curve live. The 4-bit mode is tested on 4 GB graphics cards.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>The block is the frozen model. The orange strips are the LoRA adapter, the only part that gets trained.</span></p>
               <div class="foot" data-rise>
                 
                 <a class="key hot" href="https://github.com/AMANKUMAR7777/billet-llm-trainer" target="_blank" rel="noopener" aria-label="View the Billet code on GitHub" data-magnet>View the code</a>
                 <span class="stack">JavaScript, Python, LoRA and QLoRA</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>The block is the frozen model. The glowing strips are the LoRA adapter, the only part that gets trained.</p>
           </div>
         </section>
         <section class="stop project" id="glsl-stress" data-copy="right" data-stop aria-labelledby="glsl-stress-title">
@@ -121,13 +134,13 @@
             <div class="copy" data-tilt>
               <h2 id="glsl-stress-title" class="big" data-title>GLSL Stress</h2>
               <p class="text" data-lines>A graphics card stress test that runs in the browser. It ray-marches one of six fractals, tracks frame pacing, and lets you rewrite the shader while it runs.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>A Menger sponge, one of the six fractals.</span></p>
               <div class="foot" data-rise>
                 <a class="key hot" href="https://glsl-stress.vercel.app" target="_blank" rel="noopener" aria-label="Open the GLSL Stress demo" data-magnet>Open the demo</a>
                 <a class="key" href="https://github.com/AMANKUMAR7777/GLSL-Stress" target="_blank" rel="noopener" aria-label="View the GLSL Stress code on GitHub" data-magnet>View the code</a>
                 <span class="stack">JavaScript, WebGL, GLSL</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>A Menger sponge, one of the six fractals.</p>
           </div>
         </section>
         <section class="stop project" id="paper-drive" data-copy="left" data-stop aria-labelledby="paper-drive-title">
@@ -135,13 +148,13 @@
             <div class="copy" data-tilt>
               <h2 id="paper-drive-title" class="big" data-title>Paper Drive Storage</h2>
               <p class="text" data-lines>Stores files on printed paper, up to about 550 KB on one A4 page. Eight colors carry three bits per cell, and error correction recovers the file from a smudged or crooked scan.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>One printed page. The orange corners let the decoder find the sheet and flatten it.</span></p>
               <div class="foot" data-rise>
                 
                 <a class="key hot" href="https://github.com/AMANKUMAR7777/PDS-Paper-Drive-Storage-" target="_blank" rel="noopener" aria-label="View the Paper Drive Storage code on GitHub" data-magnet>View the code</a>
                 <span class="stack">Python</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>One printed page. The glowing corners let the decoder find the sheet and flatten it.</p>
           </div>
         </section>
         <section class="stop project" id="gigapixelcam" data-copy="right" data-stop aria-labelledby="gigapixelcam-title">
@@ -149,13 +162,13 @@
             <div class="copy" data-tilt>
               <h2 id="gigapixelcam-title" class="big long" data-title>GigapixelCam</h2>
               <p class="text" data-lines>An Android camera that stitches overlapping shots into one huge photo. Five 50 MP frames can make a 250 MP picture, and the phone takes each shot itself once you are lined up and steady.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>Five overlapping frames, one picture.</span></p>
               <div class="foot" data-rise>
                 
                 <a class="key hot" href="https://github.com/AMANKUMAR7777/gigapixel-camera" target="_blank" rel="noopener" aria-label="View the GigapixelCam code on GitHub" data-magnet>View the code</a>
                 <span class="stack">Dart, Flutter, Android</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>Five overlapping frames, one picture.</p>
           </div>
         </section>
         <section class="stop project" id="pi-cpu-gpu" data-copy="left" data-stop aria-labelledby="pi-cpu-gpu-title">
@@ -163,13 +176,13 @@
             <div class="copy" data-tilt>
               <h2 id="pi-cpu-gpu-title" class="big" data-title>Pi CPU vs GPU</h2>
               <p class="text" data-lines>A race between processor and graphics card to work out hexadecimal digits of π. Each digit can be found without the ones before it, so the graphics card can work on thousands at once.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>The first 620 hex digits of π. Taller bars are bigger digits, and every F is orange.</span></p>
               <div class="foot" data-rise>
                 
                 <a class="key hot" href="https://github.com/AMANKUMAR7777/pi-cpu-gpu" target="_blank" rel="noopener" aria-label="View the Pi CPU vs GPU code on GitHub" data-magnet>View the code</a>
                 <span class="stack">Rust, WGSL compute shaders</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>The first 620 hex digits of π. Taller bars are bigger digits, and every F glows.</p>
           </div>
         </section>
         <section class="stop project" id="siftai" data-copy="right" data-stop aria-labelledby="siftai-title">
@@ -177,13 +190,13 @@
             <div class="copy" data-tilt>
               <h2 id="siftai-title" class="big" data-title>SiftAI</h2>
               <p class="text" data-lines>Sorts a messy folder by what is inside the files, using a model on your own computer. You see every move before it happens, you can undo the batch, and nothing is ever deleted.</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>Loose files above, sorted folders below. Follow the orange ones.</span></p>
               <div class="foot" data-rise>
                 
                 <a class="key hot" href="https://github.com/AMANKUMAR7777/SiftAI" target="_blank" rel="noopener" aria-label="View the SiftAI code on GitHub" data-magnet>View the code</a>
                 <span class="stack">Python, Ollama</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>Loose files above, sorted folders below. Follow the glowing ones.</p>
           </div>
         </section>
       </div>

@@ -14,13 +14,13 @@ const work = () =>
             <div class="copy" data-tilt>
               <h2 id="${p.id}-title" class="big${/\S{10,}/.test(p.name) ? ' long' : ''}" data-title>${esc(p.name)}</h2>
               <p class="text" data-lines>${esc(p.text)}</p>
-              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>${esc(p.model)}</span></p>
               <div class="foot" data-rise>
                 ${p.demo ? link(p.demo, 'Open the demo', `Open the ${p.name} demo`, 'key hot') : ''}
                 ${link(p.code, 'View the code', `View the ${p.name} code on GitHub`, p.demo ? 'key' : 'key hot')}
                 <span class="stack">${esc(p.stack)}</span>
               </div>
             </div>
+            <p class="subtitle" data-subtitle>${esc(p.model)}</p>
           </div>
         </section>`,
     )
@@ -44,7 +44,10 @@ const filters = () =>
     .map(([k, v, n], i) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${i === 0}">${v} <span>${n}</span></button>`)
     .join('\n              ');
 
-const dots = () => featured.map((p) => `<a href="#${p.id}" data-dot="${p.id}"><span>${esc(p.name)}</span></a>`).join('\n        ');
+const ticks = () =>
+  [['top', 'Opening'], ...featured.map((p) => [p.id, p.name]), ['more', 'More projects'], ['about', 'About'], ['contact', 'Contact']]
+    .map(([id, name]) => `<a href="#${id}" data-tick="${id}"><span>${esc(name)}</span></a>`)
+    .join('\n          ');
 
 export default defineConfig({
   base: './',
@@ -56,7 +59,7 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler: (html) =>
-          html.replace('<!--work-->', work).replace('<!--list-->', list).replace('<!--filters-->', filters).replace('<!--dots-->', dots),
+          html.replace('<!--work-->', work).replace('<!--list-->', list).replace('<!--filters-->', filters).replace('<!--ticks-->', ticks),
       },
     },
   ],
