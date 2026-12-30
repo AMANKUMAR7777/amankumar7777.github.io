@@ -1,5 +1,5 @@
-import '@fontsource-variable/anybody/standard.css';
-import '@fontsource-variable/hanken-grotesk/wght.css';
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/figtree/wght.css';
 import './style.css';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
@@ -170,12 +170,12 @@ for (const type of ['wheel', 'touchmove', 'keydown'])
 
 /* ---------- reveals ---------- */
 
-// Lines are fixed before letters change width, so a title never re-wraps mid-reveal.
+// Lines are fixed before letters change weight, so a title never re-wraps mid-reveal.
 const letters = (el, onSplit) =>
   SplitText.create(el, { type: 'lines,words,chars', wordsClass: 'word', charsClass: 'char', autoSplit: true, onSplit });
 
-// Titles arrive the way a lens finds focus: narrow and blurred, then wide and sharp.
-const unfocused = { fontVariationSettings: '"wdth" 96', opacity: 0, filter: 'blur(18px)' };
+// Titles arrive the way a lens finds focus: thin and blurred, then solid and sharp.
+const unfocused = { fontWeight: 100, opacity: 0, filter: 'blur(18px)' };
 
 function openHero() {
   let done = false;

@@ -211,7 +211,7 @@ export function createStage(host, { still = false, quality = 2, locked = false }
     } else {
       const [top, bottom] = rooms[i] || [0.08, 0.55];
       const tall = Math.max(0.16, bottom - top);
-      const need = form.dim ? form.to.d : Math.max(54 / (2 * tan * camera.aspect), 52 / (2 * tan * tall));
+      const need = form.dim ? form.to.d : Math.max((form.span || 54) / (2 * tan * camera.aspect), 52 / (2 * tan * tall));
       s.d *= need / form.to.d;
       s.x = 0;
       s.v = form.dim ? 0 : 1 - (top + bottom);

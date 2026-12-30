@@ -7,8 +7,8 @@
     "build": "node clean.js && vite build"
   },
   "dependencies": {
-    "@fontsource-variable/anybody": "^6.0.1",
-    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/jost": "^6.0.0",
     "gsap": "^3.15.1",
     "lenis": "^1.3.32",
     "three": "^0.188.0"

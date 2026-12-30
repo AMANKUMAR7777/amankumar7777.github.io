@@ -280,7 +280,7 @@ export const FORMS = [
   { make: lora, side: 1, light: [222, 38], f: 1, from: { az: -62, el: 3, d: 58, y: 18, lens: 34 }, to: { az: -26, el: 9, d: 92, y: 18, lens: 34 } },
   { make: sponge, side: -1, light: [168, 40], f: 1.2, from: { az: 4, el: 4, d: 38, y: 14, lens: 40 }, to: { az: 40, el: 24, d: 82, y: 13, lens: 32 } },
   { make: sheet, side: 1, light: [216, 34], f: 1.2, from: { az: -46, el: 8, d: 40, y: 38, lens: 32 }, to: { az: -20, el: 6, d: 114, y: 23.5, lens: 32 } },
-  { make: frames, side: -1, light: [160, 36], f: 0.9, from: { az: 42, el: 3, d: 54, y: 13, lens: 36 }, to: { az: 12, el: 7, d: 100, y: 13, lens: 34 } },
+  { make: frames, side: -1, span: 72, light: [160, 36], f: 0.9, from: { az: 42, el: 3, d: 54, y: 13, lens: 36 }, to: { az: 12, el: 7, d: 100, y: 13, lens: 34 } },
   { make: digits, side: 1, light: [200, 26], f: 1.4, from: { az: -30, el: 5, d: 42, y: 8, lens: 40 }, to: { az: 6, el: 30, d: 78, y: 5, lens: 34 } },
   { make: sorted, side: -1, light: [150, 42], f: 1, from: { az: 16, el: 1.5, d: 62, y: 33, lens: 34 }, to: { az: 34, el: 13, d: 104, y: 21, lens: 32 } },
   { make: field, side: 0, light: [184, 14], f: 0.8, from: { az: -6, el: 9, d: 78, y: 8, lens: 36 }, to: { az: 8, el: 13, d: 78, y: 8, lens: 36 }, dim: 0.62, wave: 1, base: 1 },

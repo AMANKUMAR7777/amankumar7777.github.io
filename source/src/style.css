@@ -18,8 +18,8 @@
   --rule: color-mix(in srgb, var(--ink) 20%, transparent);
   --edge: clamp(1.25rem, 4vw, 4rem);
   --bar: clamp(4rem, 10.5svh, 6.5rem);
-  --display: 'Anybody Variable', 'Arial Black', sans-serif;
-  --body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --display: 'Jost Variable', Futura, 'Century Gothic', sans-serif;
+  --body: 'Figtree Variable', system-ui, sans-serif;
   --out: cubic-bezier(0.2, 0.9, 0.25, 1);
   color-scheme: dark;
 }
@@ -61,8 +61,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .bar.bottom::before { top: 100%; }
 
 .top nav { display: flex; gap: clamp(0.9rem, 2vw, 1.8rem); }
-.name { margin-right: auto; white-space: nowrap; font: 650 1.05rem/1 var(--display); font-variation-settings: 'wdth' 130; transition: font-variation-settings 0.5s var(--out); }
-.name:hover { font-variation-settings: 'wdth' 150; }
+.name { margin-right: auto; white-space: nowrap; font: 550 1.02rem/1 var(--display); letter-spacing: 0.2em; text-transform: uppercase; transition: letter-spacing 0.6s var(--out); }
+.name:hover { letter-spacing: 0.32em; }
 .top nav a, .links a { font-weight: 600; font-size: 1rem; }
 .line { position: relative; padding: 0.3rem 0; }
 .line::after {
@@ -101,11 +101,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .playing .play i { width: 12px; height: 12px; border: 0; background: var(--accent); }
 
 /* ---------- type ---------- */
-.big { font: 560 clamp(2.4rem, 4.7vw, 5.2rem)/1 var(--display); font-variation-settings: 'wdth' 142; letter-spacing: -0.005em; text-wrap: balance; }
-.big.long { font-size: clamp(2.1rem, 3.9vw, 4.3rem); }
+.big { font: 500 clamp(2.2rem, 4.1vw, 4.6rem)/1.06 var(--display); letter-spacing: 0.15em; text-transform: uppercase; text-wrap: balance; }
+.big.long { font-size: clamp(1.9rem, 3.45vw, 3.9rem); }
 .big .word, .big > div { white-space: nowrap; }
-.hero .big { font-size: clamp(2.6rem, 7.6vw, 9rem); font-weight: 520; font-variation-settings: 'wdth' 150; line-height: 0.95; }
-.tagline { font: 500 clamp(1.1rem, 1.75vw, 1.7rem)/1.35 var(--body); text-wrap: balance; }
+/* The margin cancels the space after the last letter, so the title centers optically. */
+.hero .big { font-size: clamp(2.4rem, 8.2vw, 9.6rem); letter-spacing: 0.2em; margin-right: -0.2em; line-height: 1; }
+.tagline { font: 450 clamp(1.12rem, 1.7vw, 1.65rem)/1.35 var(--body); text-wrap: balance; }
 .text { max-width: 31rem; font-size: clamp(1.06rem, 1.25vw, 1.25rem); font-weight: 450; }
 .stack { color: var(--muted); font-size: 1rem; }
 /* Explains what is on screen, shown in the lower bar like a film subtitle. */
@@ -157,13 +158,13 @@ main { overflow-x: clip; }
   gap: 0.4rem 2rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); transform-origin: 50% 100%;
 }
 .row:last-child { border-bottom: 1px solid var(--rule); }
-.row h3 { font: 600 clamp(1.25rem, 1.7vw, 1.75rem)/1.1 var(--display); font-variation-settings: 'wdth' 112; transition: font-variation-settings 0.5s var(--out), translate 0.5s var(--out), color 0.3s; }
+.row h3 { font: 500 clamp(1.4rem, 1.9vw, 1.95rem)/1.1 var(--display); letter-spacing: 0.02em; transition: letter-spacing 0.5s var(--out), translate 0.5s var(--out); }
 .row p { line-height: 1.4; }
 .row::before { content: ''; position: absolute; left: 0; top: 50%; width: 13px; height: 13px; margin-top: -7px; background: var(--accent); box-shadow: 0 0 1.6rem 0.3rem color-mix(in srgb, var(--accent) 45%, transparent); scale: 0; rotate: -90deg; transition: scale 0.4s var(--out), rotate 0.5s var(--out); }
 .row-main::after { content: ''; position: absolute; inset: 0; }
 .row .line { position: relative; z-index: 1; justify-self: end; font-weight: 700; }
 @media (hover: hover) {
-  .row:hover h3 { font-variation-settings: 'wdth' 140; translate: 2.1rem 0; }
+  .row:hover h3 { letter-spacing: 0.09em; translate: 2.1rem 0; }
   .row:hover::before { scale: 1; rotate: 0deg; }
 }
 .row:focus-within h3 { translate: 2.1rem 0; }
@@ -171,7 +172,7 @@ main { overflow-x: clip; }
 
 /* ---------- about, contact ---------- */
 .about .wrap { min-height: 170svh; display: flex; align-items: center; }
-.say { width: min(48vw, 52rem); font: 540 clamp(1.5rem, 2.55vw, 2.9rem)/1.22 var(--display); font-variation-settings: 'wdth' 118; }
+.say { width: min(48vw, 52rem); font: 400 clamp(1.7rem, 2.9vw, 3.3rem)/1.26 var(--display); letter-spacing: 0.005em; }
 .links { display: flex; gap: 1.6rem; }
 .contact time { font-weight: 700; white-space: nowrap; }
 
@@ -181,10 +182,10 @@ main { overflow-x: clip; }
   .copy, [data-copy='right'] .copy { width: 100%; max-width: 40rem; gap: 0.9rem; }
   .pin, [data-copy='right'] .pin { flex-direction: column; justify-content: flex-end; align-items: flex-start; }
   .pin { padding-bottom: calc(var(--bar) + 1.5rem); gap: 0.9rem; min-height: 0; }
-  .big { font-size: clamp(1.75rem, 8vw, 4rem); font-variation-settings: 'wdth' 128; }
-  .big.long { font-size: clamp(1.6rem, 7.2vw, 3.6rem); }
+  .big { font-size: clamp(1.6rem, 7.7vw, 3.8rem); letter-spacing: 0.12em; }
+  .big.long { font-size: clamp(1.45rem, 6.9vw, 3.4rem); }
   .hero .pin { align-items: center; justify-content: flex-end; }
-  .hero .big { font-size: clamp(2.2rem, 11.6vw, 6rem); font-variation-settings: 'wdth' 135; }
+  .hero .big { font-size: clamp(1.7rem, 9.8vw, 6rem); letter-spacing: 0.16em; margin-right: -0.16em; }
   .project { min-height: 190svh; }
   .text { font-size: 1.05rem; line-height: 1.45; }
   .caption { display: none; }
@@ -194,7 +195,7 @@ main { overflow-x: clip; }
   .row p { grid-column: 1 / -1; }
   .row .line { grid-column: 2; grid-row: 1; padding: 0.6rem 0; }
   .row .stack { grid-column: 1 / -1; }
-  .say { width: 100%; font-size: clamp(1.35rem, 5.6vw, 2.6rem); }
+  .say { width: 100%; font-size: clamp(1.5rem, 6.1vw, 2.9rem); }
   .about .wrap { align-items: flex-end; }
 }
 @media (max-width: 520px) {
@@ -202,11 +203,11 @@ main { overflow-x: clip; }
   .top nav { gap: 0.8rem; }
   .top nav a { padding-block: 0.6rem; font-size: 0.95rem; }
   .top nav a[href='#about'], .top nav a[href='#more'] { display: none; }
-  .name { font-size: 0.95rem; font-variation-settings: 'wdth' 100; }
+  .name, .name:hover { font-size: 0.92rem; letter-spacing: 0.1em; }
   .timeline a { width: 22px; margin-left: -11px; }
 }
 @media (max-height: 640px) and (min-width: 900px) {
-  .big { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .big { font-size: clamp(1.8rem, 3.5vw, 3rem); }
   .copy { gap: 0.8rem; }
   .pin { min-height: 0; padding-bottom: calc(var(--bar) + 1.2rem); }
 }
@@ -214,7 +215,7 @@ main { overflow-x: clip; }
 @media (max-width: 380px) {
   .bar.top, .top nav { gap: 0.55rem; }
   .grades label { width: 23px; }
-  .name { font-size: 0.85rem; }
+  .name, .name:hover { font-size: 0.8rem; letter-spacing: 0.06em; }
   .key { padding: 0.7rem 0.95rem; }
   .foot { gap: 0.8rem; }
 }
