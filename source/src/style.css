@@ -292,6 +292,12 @@ main { overflow-x: clip; }
 @keyframes appear { from { opacity: 0; } }
 .motion:not(.shown) .top > *, .motion:not(.shown) .dock > * { opacity: 0; }
 
+@media (max-width: 345px) {
+  .name { font-size: 1.05rem; letter-spacing: 0.02em; }
+  .grades label { width: 25px; }
+  .side { gap: 0.5rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
   #cursor { display: none; }
