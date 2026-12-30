@@ -4,32 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Page not found — Aman Kumar</title>
+<title>Page not found, Aman Kumar</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400&display=swap">
 <style>
-  :root { --bg:#0b0a09; --text:#f4f1ea; --muted:#918b81; --accent:#d1603f; }
-  body {
-    margin: 0; min-height: 100svh; display: grid; place-items: center;
-    background: radial-gradient(circle at 30% 10%, #1c1714 0%, #0b0a09 60%);
-    color: var(--text); font-family: Inter, system-ui, sans-serif; font-weight: 300;
-    text-align: center; padding: 32px;
-  }
-  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
-  h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(2.6rem, 9vw, 4.5rem); margin: 18px 0 10px; letter-spacing: -0.02em; }
-  p { color: var(--muted); margin: 0 0 28px; }
-  a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
-  a:hover { color: var(--accent); }
+  :root { --ground: #cdd1d2; --ink: #15181a; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #1d2125; --ink: #eef0f0; } }
+  body { margin: 0; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding: clamp(1.25rem, 4vw, 4rem); box-sizing: border-box; background: var(--ground); color: var(--ink); font: 1.2rem/1.5 system-ui, sans-serif; }
+  h1 { margin: 0; font: 900 clamp(2.6rem, 8vw, 6rem)/0.95 'Arial Black', system-ui, sans-serif; letter-spacing: -0.03em; }
+  p { margin: 0; max-width: 32rem; }
+  a { padding: 0.8rem 1.35rem; background: #f85e34; color: #190a05; font-weight: 700; text-decoration: none; box-shadow: 0 6px 0 #b53a17; transition: translate 0.2s, box-shadow 0.2s; }
+  a:hover { translate: 0 -3px; box-shadow: 0 9px 0 #b53a17; }
+  a:active { translate: 0 5px; box-shadow: 0 1px 0 #b53a17; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 10px; }
 </style>
 </head>
 <body>
-  <div>
-    <p class="mono">404 — wrong turn</p>
-    <h1>Nothing here</h1>
-    <p>That page does not exist. The work does.</p>
-    <a href="/">Back to Aman Kumar’s homepage</a>
-  </div>
+  <h1>Page not found</h1>
+  <p>The address may be mistyped, or the page may have moved. All the projects are on the homepage.</p>
+  <a href="/">Go to the homepage</a>
 </body>
 </html>

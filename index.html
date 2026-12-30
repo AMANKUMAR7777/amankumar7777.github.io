@@ -1,452 +1,345 @@
 <!DOCTYPE html>
-<html lang="en" class="lenis-stopped">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AMAN KUMAR — Class 11 Developer · 24 Original Public Builds</title>
-    <meta
-      name="description"
-      content="Portfolio of Aman Kumar (AMANKUMAR7777), Class 11 programmer in India building local-first AI engines, Rust systems, GLSL shaders, and hardware experiments."
-    />
-    <meta name="theme-color" content="#0b0a09" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aman Kumar, developer</title>
+    <meta name="description" content="Aman Kumar is a Class 11 student in India who builds local AI tools, Rust programs, shaders and hardware experiments." />
+    <meta name="theme-color" content="#cdd1d2" />
     <link rel="canonical" href="https://amankumar7777.github.io/" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="./favicon.png" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="./assets/index-BkrmBoTx.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DdWWaBtx.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aman Kumar, developer" />
+    <meta property="og:description" content="Small, sharp software that runs on your own machine." />
+    <meta property="og:url" content="https://amankumar7777.github.io/" />
+    <meta property="og:image" content="https://amankumar7777.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function (d) {
+        var saved;
+        try { saved = localStorage.getItem('lights'); } catch (e) {}
+        var off = saved ? saved === 'off' : matchMedia('(prefers-color-scheme: dark)').matches;
+        d.dataset.lights = off ? 'off' : 'on';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion');
+          setTimeout(function () { d.classList.add('shown'); }, 3500);
+        }
+      })(document.documentElement);
+    </script>
+    <script type="module" crossorigin src="./assets/index-DRFbhapk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CB9n2WsC.css">
   </head>
   <body>
-    <!-- Preloader Curtain -->
-    <div id="preloader" class="preloader" aria-hidden="true">
-      <canvas id="preloader-grid" class="vector-grid-canvas"></canvas>
-      <div class="preloader__inner">
-        <div class="preloader__row">
-          <span class="mono--label">AMAN KUMAR // AMANKUMAR7777</span>
-          <span class="mono--label">CLASS 11 · INDIA</span>
-        </div>
-        <div class="preloader__center">
-          <svg class="preloader__emblem" viewBox="0 0 120 120" width="84" height="84" fill="none" aria-hidden="true">
-            <rect x="14" y="14" width="92" height="92" stroke="currentColor" stroke-width="1" />
-            <circle cx="60" cy="60" r="34" stroke="var(--accent)" stroke-width="1.5" />
-            <circle cx="60" cy="60" r="5" fill="var(--accent)" />
-          </svg>
-          <div class="preloader__counter">
-            <span id="preloader-pct" class="title--xl">000</span>
-            <span class="mono--label">% // 24 ORIGINAL PUBLIC REPOS · 0 FORKS</span>
-          </div>
-        </div>
-        <div class="preloader__row">
-          <span class="mono--label">LOCAL AI · RUST · GLSL · SYSTEMS</span>
-          <span class="mono--label">SCROLL LOCKED UNTIL FONTS READY</span>
-        </div>
-      </div>
-    </div>
+    <a class="skip" href="#work">Skip to projects</a>
+    <div id="stage" aria-hidden="true"></div>
+    <div id="cursor" aria-hidden="true"></div>
 
-    <!-- Fixed 3D Three.js Stage -->
-    <div id="webgl-stage" class="webgl-stage" aria-hidden="true"></div>
+    <header class="top">
+      <a class="name" href="#top" data-magnet>Aman Kumar</a>
+      <nav aria-label="Main">
+        <a class="line" href="#work">Work</a>
+        <a class="line" href="#more">More</a>
+        <a class="line" href="#about">About</a>
+        <a class="line" href="#contact">Contact</a>
+      </nav>
+      <button id="lights" class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights"><i></i></button>
+    </header>
 
-    <!-- Custom Context Cursor (pointer: fine only) -->
-    <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
-      <span id="custom-cursor-label" class="custom-cursor__label">VIEW</span>
-    </div>
-
-    <!-- Right-Edge Scroll Progress Bar -->
-    <div class="scroll-progress" aria-hidden="true">
-      <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
-    </div>
-
-    <!-- Monument-Inspired Left Vertical Rail (Desktop) / Compact Bar (Mobile) -->
-    <aside class="nav-rail" aria-label="Primary site navigation">
-      <a href="#hero" class="nav-rail__brand" data-cursor="TOP">
-        <span>AMAN</span>
-        <span>7777</span>
-      </a>
-
-      <div class="nav-rail__mid">
-        <button
-          id="menu-toggle"
-          class="nav-rail__menu-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="fullscreen-menu"
-          aria-label="Toggle navigation drawer"
-          data-cursor="MENU"
-        >
-          <span class="nav-rail__bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
-        </button>
-
-        <button
-          id="polarity-toggle"
-          class="mode__dot"
-          type="button"
-          aria-label="Flip obsidian and washi paper theme"
-          title="Flip polarity"
-          data-cursor="FLIP"
-        >
-          <span class="mode__dot-core"></span>
-        </button>
-      </div>
-
-      <span class="nav-rail__scroll mono--label" aria-hidden="true">SCROLL FOR MORE</span>
-    </aside>
-
-    <!-- Right Edge Floating Exclusion Meta -->
-    <div class="edge-meta edge-meta--top" aria-live="polite">
-      <span class="mono--label" id="ist-clock">IST --:--</span>
-      <span class="mono--label" id="section-telemetry">01 / 05 — MANIFESTO</span>
-    </div>
-
-    <nav class="edge-meta edge-meta--bottom" aria-label="External profiles">
-      <a href="https://github.com/AMANKUMAR7777" target="_blank" rel="noopener noreferrer" class="char-cta mono--link" data-cursor="GITHUB">
-        <span data-split-chars>GITHUB</span>
-      </a>
-      <a href="https://www.linkedin.com/in/amankumar-builds/" target="_blank" rel="noopener noreferrer" class="char-cta mono--link" data-cursor="LINKEDIN">
-        <span data-split-chars>LINKEDIN</span>
-      </a>
-      <a href="https://x.com/AMANKUM49168830" target="_blank" rel="noopener noreferrer" class="char-cta mono--link" data-cursor="X">
-        <span data-split-chars>X</span>
-      </a>
-      <a href="mailto:aman.build@proton.me" class="char-cta mono--link" data-cursor="EMAIL">
-        <span data-split-chars>EMAIL</span>
-      </a>
+    <nav class="dots" aria-label="Featured projects">
+        <a href="#honelm" data-dot="honelm"><span>HoneLM</span></a>
+        <a href="#lumenquill" data-dot="lumenquill"><span>Lumenquill</span></a>
+        <a href="#billet" data-dot="billet"><span>Billet</span></a>
+        <a href="#glsl-stress" data-dot="glsl-stress"><span>GLSL Stress</span></a>
+        <a href="#paper-drive" data-dot="paper-drive"><span>Paper Drive Storage</span></a>
+        <a href="#gigapixelcam" data-dot="gigapixelcam"><span>GigapixelCam</span></a>
+        <a href="#pi-cpu-gpu" data-dot="pi-cpu-gpu"><span>Pi CPU vs GPU</span></a>
+        <a href="#siftai" data-dot="siftai"><span>SiftAI</span></a>
     </nav>
 
-    <!-- 50/50 Split Fullscreen Menu Drawer -->
-    <aside id="fullscreen-menu" class="fs-menu" aria-hidden="true">
-      <div class="fs-menu__left">
-        <canvas id="menu-vector-grid" class="vector-grid-canvas"></canvas>
-        <div class="fs-menu__left-inner">
-          <span class="mono--label">INDEX // AMANKUMAR7777</span>
-          <ul class="fs-menu__links">
-            <li>
-              <a href="#hero" class="fs-menu__link char-cta" data-nav-close data-cursor="GO">
-                <span class="mono--label">01</span>
-                <span class="title--l" data-split-chars>MANIFESTO</span>
-              </a>
+    <main>
+      <section class="stop hero" id="top" data-stop>
+        <div class="pin">
+          <div class="copy">
+            <h1 class="big" data-hero-title>Small, sharp software that runs on your own machine.</h1>
+            <p class="text" data-hero>I'm Aman, a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
+            <div class="foot" data-hero>
+              <a class="key hot" href="#work" data-magnet>See the work</a>
+              <a class="key" href="#contact" data-magnet>Get in touch</a>
+            </div>
+            <p class="hint" data-hero>Drag the A to spin it. Click to knock it apart.</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="work">
+        
+        <section class="stop project" id="honelm" data-copy="left" data-stop aria-labelledby="honelm-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="honelm-title" class="big" data-title>HoneLM</h2>
+              <p class="text" data-lines>Makes small language models check their own work. On my 80-case benchmark, Llama 3.2 1B went from 70% correct to 92.5% with no fine-tuning. The extra checking makes each answer take about 1.7 times as long.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>All 80 test cases. The six orange ones are still wrong.</span></p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/HoneLM" target="_blank" rel="noopener" aria-label="View the HoneLM code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Python, Ollama</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stop project" id="lumenquill" data-copy="right" data-stop aria-labelledby="lumenquill-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="lumenquill-title" class="big long" data-title>Lumenquill</h2>
+              <p class="text" data-lines>A chess engine built on Reckless 0.9.0. I changed how the search uses memory and how it manages the clock, so it keeps to its deadline from the very first pass.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>A king, and one line of play in orange. The engine keeps a compact line like this for every opening move it searches.</span></p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/lumenquill" target="_blank" rel="noopener" aria-label="View the Lumenquill code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Rust</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stop project" id="billet" data-copy="left" data-stop aria-labelledby="billet-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="billet-title" class="big" data-title>Billet</h2>
+              <p class="text" data-lines>Fine-tune small open models on your own GPU or CPU. Drop in a dataset, pick a model and watch the loss curve live. The 4-bit mode is tested on 4 GB graphics cards.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>The block is the frozen model. The orange strips are the LoRA adapter, the only part that gets trained.</span></p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/billet-llm-trainer" target="_blank" rel="noopener" aria-label="View the Billet code on GitHub" data-magnet>View the code</a>
+                <span class="stack">JavaScript, Python, LoRA and QLoRA</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stop project" id="glsl-stress" data-copy="right" data-stop aria-labelledby="glsl-stress-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="glsl-stress-title" class="big" data-title>GLSL Stress</h2>
+              <p class="text" data-lines>A graphics card stress test that runs in the browser. It ray-marches one of six fractals, tracks frame pacing, and lets you rewrite the shader while it runs.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>A Menger sponge, one of the six fractals.</span></p>
+              <div class="foot" data-rise>
+                <a class="key hot" href="https://glsl-stress.vercel.app" target="_blank" rel="noopener" aria-label="Open the GLSL Stress demo" data-magnet>Open the demo</a>
+                <a class="key" href="https://github.com/AMANKUMAR7777/GLSL-Stress" target="_blank" rel="noopener" aria-label="View the GLSL Stress code on GitHub" data-magnet>View the code</a>
+                <span class="stack">JavaScript, WebGL, GLSL</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stop project" id="paper-drive" data-copy="left" data-stop aria-labelledby="paper-drive-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="paper-drive-title" class="big" data-title>Paper Drive Storage</h2>
+              <p class="text" data-lines>Stores files on printed paper, up to about 550 KB on one A4 page. Eight colors carry three bits per cell, and error correction recovers the file from a smudged or crooked scan.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>One printed page. The orange corners let the decoder find the sheet and flatten it.</span></p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/PDS-Paper-Drive-Storage-" target="_blank" rel="noopener" aria-label="View the Paper Drive Storage code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Python</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stop project" id="gigapixelcam" data-copy="right" data-stop aria-labelledby="gigapixelcam-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="gigapixelcam-title" class="big long" data-title>GigapixelCam</h2>
+              <p class="text" data-lines>An Android camera that stitches overlapping shots into one huge photo. Five 50 MP frames can make a 250 MP picture, and the phone takes each shot itself once you are lined up and steady.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>Five overlapping frames, one picture.</span></p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/gigapixel-camera" target="_blank" rel="noopener" aria-label="View the GigapixelCam code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Dart, Flutter, Android</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stop project" id="pi-cpu-gpu" data-copy="left" data-stop aria-labelledby="pi-cpu-gpu-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="pi-cpu-gpu-title" class="big" data-title>Pi CPU vs GPU</h2>
+              <p class="text" data-lines>A race between processor and graphics card to work out hexadecimal digits of π. Each digit can be found without the ones before it, so the graphics card can work on thousands at once.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>The first 620 hex digits of π. Taller bars are bigger digits, and every F is orange.</span></p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/pi-cpu-gpu" target="_blank" rel="noopener" aria-label="View the Pi CPU vs GPU code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Rust, WGSL compute shaders</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stop project" id="siftai" data-copy="right" data-stop aria-labelledby="siftai-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="siftai-title" class="big" data-title>SiftAI</h2>
+              <p class="text" data-lines>Sorts a messy folder by what is inside the files, using a model on your own computer. You see every move before it happens, you can undo the batch, and nothing is ever deleted.</p>
+              <p class="legend" data-rise><i class="cube" aria-hidden="true"></i><span>Loose files above, sorted folders below. Follow the orange ones.</span></p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/SiftAI" target="_blank" rel="noopener" aria-label="View the SiftAI code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Python, Ollama</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="stop more" id="more" data-stop aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 id="more-title" class="big" data-title>More projects</h2>
+          <div class="chips" role="group" aria-label="Filter projects">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">Everything <span>19</span></button>
+              <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI <span>2</span></button>
+              <button type="button" class="chip" data-filter="systems" aria-pressed="false">Systems <span>6</span></button>
+              <button type="button" class="chip" data-filter="web" aria-pressed="false">Web and graphics <span>11</span></button>
+          </div>
+          <ul class="rows">
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/rave34" target="_blank" rel="noopener">RAVE34</a></h3>
+              <p>A first-person winter night rally game with snow, drifting and procedural engine sound.</p>
+              <span class="stack">TypeScript, Three.js</span>
+              
             </li>
-            <li>
-              <a href="#stage-showcase" class="fs-menu__link char-cta" data-nav-close data-cursor="GO">
-                <span class="mono--label">02</span>
-                <span class="title--l" data-split-chars>HIGHLIGHTS</span>
-              </a>
+            <li class="row" data-group="ai">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/TokenFoundry" target="_blank" rel="noopener">TokenFoundry</a></h3>
+              <p>A Windows workspace for coding with local models. You review every edit before it touches the disk.</p>
+              <span class="stack">Python, Qt, Ollama</span>
+              
             </li>
-            <li>
-              <a href="#case-studies" class="fs-menu__link char-cta" data-nav-close data-cursor="GO">
-                <span class="mono--label">03</span>
-                <span class="title--l" data-split-chars>DEEP DIVES</span>
-              </a>
+            <li class="row" data-group="ai">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/forgesheet" target="_blank" rel="noopener">ForgeSheet</a></h3>
+              <p>Turns PDFs, notes and documents into fine-tuning datasets.</p>
+              <span class="stack">JavaScript, Ollama</span>
+              
             </li>
-            <li>
-              <a href="#archive" class="fs-menu__link char-cta" data-nav-close data-cursor="GO">
-                <span class="mono--label">04</span>
-                <span class="title--l" data-split-chars>ALL 24 REPOS</span>
-              </a>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/youtube-remote" target="_blank" rel="noopener">YouTube Remote</a></h3>
+              <p>Makes your phone a remote for the YouTube video playing on your PC, over home Wi-Fi.</p>
+              <span class="stack">Local web app</span>
+              
             </li>
-            <li>
-              <a href="#contact" class="fs-menu__link char-cta" data-nav-close data-cursor="GO">
-                <span class="mono--label">05</span>
-                <span class="title--l" data-split-chars>CONTACT</span>
-              </a>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/rtx-5090-editorial" target="_blank" rel="noopener">RTX 5090 Editorial</a></h3>
+              <p>An unofficial product story, made as a study in scroll-driven layout.</p>
+              <span class="stack">TypeScript, GSAP</span>
+              <a class="line" href="https://amankumar7777.github.io/rtx-5090-editorial/" target="_blank" rel="noopener" aria-label="Open the RTX 5090 Editorial demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/gardenia-in-bloom" target="_blank" rel="noopener">Gardenia in Bloom</a></h3>
+              <p>A gardenia that branches and opens in your browser.</p>
+              <span class="stack">JavaScript, Canvas</span>
+              <a class="line" href="https://amankumar7777.github.io/gardenia-in-bloom/" target="_blank" rel="noopener" aria-label="Open the Gardenia in Bloom demo">Demo</a>
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/socket-watts" target="_blank" rel="noopener">SocketWatts</a></h3>
+              <p>A small Windows meter that shows wall and component power every two seconds.</p>
+              <span class="stack">C#, .NET</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/trigger-rumble" target="_blank" rel="noopener">Trigger Rumble</a></h3>
+              <p>Feel your gamepad triggers push back, with sound you steer using the left stick.</p>
+              <span class="stack">Gamepad API, Web Audio</span>
+              <a class="line" href="https://amankumar7777.github.io/trigger-rumble/" target="_blank" rel="noopener" aria-label="Open the Trigger Rumble demo">Demo</a>
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/pi-birthday-finder" target="_blank" rel="noopener">Pi Birthday Finder</a></h3>
+              <p>Finds your birth date inside the digits of π.</p>
+              <span class="stack">Rust</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/neuroplasticity" target="_blank" rel="noopener">Neuroplasticity</a></h3>
+              <p>A 3D map of the skills you are practicing.</p>
+              <span class="stack">3D web</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/linkdeck" target="_blank" rel="noopener">LinkDeck</a></h3>
+              <p>A link shortener with click analytics built in.</p>
+              <span class="stack">TypeScript</span>
+              
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/Atom-simulation-" target="_blank" rel="noopener">Atom Simulation</a></h3>
+              <p>An interactive model of atomic structure and orbital motion.</p>
+              <span class="stack">Python</span>
+              
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/sys-mon" target="_blank" rel="noopener">sys-mon</a></h3>
+              <p>A terminal monitor for processor cores, memory, disk and network.</p>
+              <span class="stack">Python</span>
+              
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/fapt" target="_blank" rel="noopener">fapt</a></h3>
+              <p>Single-letter shortcuts for apt on Debian and Ubuntu.</p>
+              <span class="stack">Bash</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/CssAnimationStudio" target="_blank" rel="noopener">CSS Animation Studio</a></h3>
+              <p>Shape an easing curve by hand, preview it and copy the CSS.</p>
+              <span class="stack">JavaScript, CSS</span>
+              <a class="line" href="https://css-animation-studio-seven.vercel.app" target="_blank" rel="noopener" aria-label="Open the CSS Animation Studio demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/animatedWebpage" target="_blank" rel="noopener">Animated Webpage</a></h3>
+              <p>An early study in page transitions and scroll motion.</p>
+              <span class="stack">JavaScript, CSS</span>
+              <a class="line" href="https://animated-webpage-six.vercel.app" target="_blank" rel="noopener" aria-label="Open the Animated Webpage demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/MacOS" target="_blank" rel="noopener">macOS Web UI</a></h3>
+              <p>A desktop in the browser, with working windows and a dock.</p>
+              <span class="stack">HTML, CSS, JavaScript</span>
+              <a class="line" href="https://mac-os-three.vercel.app" target="_blank" rel="noopener" aria-label="Open the macOS Web UI demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/bratGenerator" target="_blank" rel="noopener">BRAT Generator</a></h3>
+              <p>Type a few words and get a poster.</p>
+              <span class="stack">JavaScript</span>
+              <a class="line" href="https://brat-generator-ashen.vercel.app" target="_blank" rel="noopener" aria-label="Open the BRAT Generator demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/two-person-chat" target="_blank" rel="noopener">Two-Person Chat</a></h3>
+              <p>A small chat app for exactly two people.</p>
+              <span class="stack">React</span>
+              
             </li>
           </ul>
         </div>
-      </div>
+      </section>
 
-      <div class="fs-menu__right">
-        <div class="fs-menu__profile">
-          <span class="mono--label">ORIGINAL CODE ONLY · ZERO FORKS</span>
-          <p class="fs-menu__bio">
-            Aman Kumar — <em>Class 11</em> developer in India building local-first LLM calibration,
-            LoRA studios, Rust chess engines, A4 paper storage &amp; GLSL shaders.
-          </p>
-          <hr class="hairline" />
-          <div class="fs-menu__stats">
-            <div>
-              <span class="mono--label">ORIGINAL PUBLIC</span>
-              <p class="fs-menu__stat-val">24 Repositories (0 Forks)</p>
-            </div>
-            <div>
-              <span class="mono--label">HIGHLIGHTED</span>
-              <p class="fs-menu__stat-val">8 Flagship Systems</p>
-            </div>
-            <div>
-              <span class="mono--label">LANGUAGES</span>
-              <p class="fs-menu__stat-val">Rust · Python · C# · Dart · TS · GLSL</p>
-            </div>
-            <div>
-              <span class="mono--label">DIRECT</span>
-              <p class="fs-menu__stat-val">aman.build@proton.me</p>
-            </div>
-          </div>
+      <section class="stop about" id="about" data-stop aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title" class="sr">About</h2>
+          <p class="say" data-ink>I like digging down to the layer where software stops feeling like magic and starts making sense. Most of it happens between classes, or around midnight.</p>
         </div>
-      </div>
-    </aside>
+      </section>
 
-    <!-- Case Study Detail Drawer -->
-    <aside id="case-drawer" class="case-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="case-drawer-title">
-      <div class="case-drawer__backdrop" id="case-drawer-backdrop"></div>
-      <div class="case-drawer__panel">
-        <div class="case-drawer__topbar">
-          <span class="mono--label" id="case-drawer-index">PROJECT // 01</span>
-          <button id="case-drawer-close" class="char-cta mono--link" type="button" data-cursor="CLOSE">
-            <span data-split-chars>CLOSE [ESC]</span>
-          </button>
-        </div>
-        <div class="case-drawer__scroll">
-          <div class="case-drawer__visual-wrap">
-            <canvas id="case-drawer-canvas" class="case-drawer__canvas"></canvas>
-          </div>
-          <div class="case-drawer__header">
-            <span class="mono--label" id="case-drawer-category">LOCAL-FIRST AI</span>
-            <h2 class="title--l" id="case-drawer-title">HONELM</h2>
-            <p class="case-drawer__stack mono--label" id="case-drawer-stack"></p>
-          </div>
-          <hr class="hairline" />
-          <div class="case-drawer__grid">
-            <div>
-              <span class="mono--label">OVERVIEW</span>
-              <p id="case-drawer-summary" class="case-drawer__copy"></p>
+      <section class="stop contact" id="contact" data-stop aria-labelledby="contact-title">
+        <div class="pin">
+          <div class="copy">
+            <h2 id="contact-title" class="big" data-title>Write to me</h2>
+            <p class="text" data-lines>I'm up for working together on local AI tools, Rust and systems projects, or a creative website. It's <time id="clock">my evening</time> in India right now.</p>
+            <div class="foot" data-rise>
+              <a class="key hot" href="mailto:aman.build@proton.me" data-magnet>aman.build@proton.me</a>
+              <button class="key" id="copy" type="button" data-magnet><span aria-live="polite">Copy address</span></button>
             </div>
-            <div>
-              <span class="mono--label">ARCHITECTURE</span>
-              <p id="case-drawer-arch" class="case-drawer__copy"></p>
-            </div>
-            <div>
-              <span class="mono--label">ENGINEERING NOTES</span>
-              <ul id="case-drawer-highlights" class="case-drawer__list"></ul>
-            </div>
-          </div>
-          <div class="case-drawer__actions" id="case-drawer-actions"></div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Scroll Shell -->
-    <div id="application" class="application">
-      <main id="main-content">
-        <!-- 01. HERO -->
-        <section id="hero" class="hero editorial-grid" data-telemetry="01 / 05 — MANIFESTO">
-          <div class="hero__kicker">
-            <span class="mono--label">AMAN KUMAR · CLASS 11 · INDIA</span>
-          </div>
-
-          <div class="hero__center">
-            <h1 class="title--xl hero__title" data-blur-reveal>
-              SMALL, SHARP SOFTWARE BUILT TO RUN LOCAL.
-            </h1>
-            <p class="hero__lead" data-blur-reveal>
-              I write <span class="serif-inline">verification</span> engines for 1B LLMs,
-              <span class="serif-inline">Rust</span> chess search, A4 paper storage, and live
-              <span class="serif-inline">GLSL</span> kernels.
+            <p class="links" data-rise>
+              <a class="line" href="https://github.com/AMANKUMAR7777" target="_blank" rel="noopener">GitHub</a>
+              <a class="line" href="https://www.linkedin.com/in/amankumar-builds/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="line" href="https://x.com/AMANKUM49168830" target="_blank" rel="noopener">X</a>
             </p>
           </div>
-
-          <div class="hero__ledger">
-            <div class="hero__ledger-item">
-              <hr class="hairline" />
-              <span class="mono--label">01 // AI &amp; TRAINING</span>
-              <p>HoneLM, Billet LoRA Studio, TokenFoundry, SiftAI, ForgeSheet.</p>
-            </div>
-            <div class="hero__ledger-item">
-              <hr class="hairline" />
-              <span class="mono--label">02 // SYSTEMS &amp; HARDWARE</span>
-              <p>Lumenquill (Rust), Paper Drive Storage, GigapixelCam, Pi CPU/GPU, SocketWatts.</p>
-            </div>
-            <div class="hero__ledger-cta">
-              <a href="#stage-showcase" class="svg-draw-btn" data-cursor="ENTER">
-                <svg class="svg-draw-btn__border" viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true">
-                  <rect x="1" y="1" width="238" height="56" rx="28" />
-                </svg>
-                <span class="mono--label">8 HIGHLIGHTED BUILDS ↓</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- 02. DUAL-LAYER CLIPPED CINEMA STAGE (8 HIGHLIGHTED BUILDS) -->
-        <section id="stage-showcase" class="dual-stage" data-telemetry="02 / 05 — 8 HIGHLIGHTS">
-          <div class="dual-stage__hud-top editorial-grid">
-            <span class="mono--label">HIGHLIGHTED ORIGINAL BUILDS // DRAG, CLICK OR ARROWS</span>
-            <span class="mono--label" id="stage-counter">01 — 08</span>
-          </div>
-
-          <div class="dual-stage__frame" id="stage-frame" data-cursor="INSPECT">
-            <canvas id="stage-canvas" class="dual-stage__canvas"></canvas>
-            <div class="dual-stage__frame-meta">
-              <span class="mono--label" id="stage-category">LOCAL-FIRST AI</span>
-              <span class="mono--label" id="stage-stack">Python · Ollama · 1B LLMs</span>
-            </div>
-          </div>
-
-          <div class="dual-track dual-track--outline" aria-hidden="true">
-            <span class="dual-title" id="stage-title-outline">01 HONELM</span>
-          </div>
-
-          <div class="dual-track dual-track--solid">
-            <button type="button" id="stage-title-solid" class="dual-title dual-title--btn" data-cursor="INSPECT">
-              01 HONELM
-            </button>
-          </div>
-
-          <div class="dual-stage__hud-bottom editorial-grid">
-            <p class="dual-stage__desc" id="stage-desc"></p>
-            <div class="dual-stage__controls">
-              <div class="dual-stage__dots" id="stage-dots" role="tablist" aria-label="Highlighted projects"></div>
-              <div class="dual-stage__arrows">
-                <button type="button" id="stage-prev" class="stage-arrow mono--label" data-cursor="PREV">← PREV</button>
-                <button type="button" id="stage-next" class="stage-arrow mono--label" data-cursor="NEXT">NEXT →</button>
-                <button type="button" id="stage-open" class="stage-arrow stage-arrow--accent mono--label" data-cursor="OPEN">DEEP DIVE ↗</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 03. POLYGONAL WIPE + 8 HIGHLIGHTED ENGINEERING SPREADS -->
-        <div class="wipe-trigger" id="case-studies">
-          <section class="wipe-section editorial-grid" data-telemetry="03 / 05 — DEEP DIVES">
-            <div class="section-banner">
-              <span class="mono--label">03 // HIGHLIGHTED PROJECTS (01 – 08)</span>
-              <h2 class="title--l" data-blur-reveal>
-                EIGHT <span class="serif-inline">original</span> SYSTEMS BUILT FROM ZERO.
-              </h2>
-            </div>
-
-            <div class="case-studies__list" id="case-studies-list"></div>
-          </section>
         </div>
-
-        <!-- 04. COMPLETE 24-PROJECT NON-FORK PUBLIC REPOSITORY INDEX -->
-        <section id="archive" class="archive editorial-grid" data-telemetry="04 / 05 — 24 REPOS">
-          <div class="archive__header">
-            <div>
-              <span class="mono--label">04 // COMPLETE PUBLIC INDEX · 24 ORIGINAL REPOS · 0 FORKS</span>
-              <h2 class="title--l" data-blur-reveal>
-                EVERY <span class="serif-inline">public</span> ORIGINAL REPOSITORY.
-              </h2>
-            </div>
-            <div class="archive__filters" role="group" aria-label="Filter original repositories">
-              <button type="button" class="filter-pill is-active mono--label" data-filter="all" data-cursor="ALL">ALL (24)</button>
-              <button type="button" class="filter-pill mono--label" data-filter="ai" data-cursor="AI">LOCAL AI (5)</button>
-              <button type="button" class="filter-pill mono--label" data-filter="systems" data-cursor="SYS">SYSTEMS &amp; RUST (9)</button>
-              <button type="button" class="filter-pill mono--label" data-filter="webgl" data-cursor="WEB">WEBGL &amp; TOOLS (10)</button>
-            </div>
-          </div>
-
-          <div class="archive__rows" id="archive-rows"></div>
-        </section>
-
-        <!-- 05. CLASS 11 ABOUT + 3-BAND MONUMENT ACCORDION -->
-        <section id="contact" class="about-contact" data-telemetry="05 / 05 — ABOUT & CONTACT">
-          <div class="editorial-grid about-spread">
-            <div class="case-spread__meta">
-              <span class="mono--label">05 // ABOUT AMAN</span>
-              <hr class="hairline" />
-              <dl class="meta-dl">
-                <div>
-                  <dt class="mono--label">STUDENT</dt>
-                  <dd>Class 11</dd>
-                </div>
-                <div>
-                  <dt class="mono--label">BASE</dt>
-                  <dd>India (IST)</dd>
-                </div>
-                <div>
-                  <dt class="mono--label">ORIGINAL REPOS</dt>
-                  <dd>24 Public (0 Forks)</dd>
-                </div>
-                <div>
-                  <dt class="mono--label">GITHUB</dt>
-                  <dd>@AMANKUMAR7777</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="case-spread__body about-spread__body">
-              <h2 class="title--l" data-blur-reveal>
-                BUILDING <span class="serif-inline">between</span> CLASS 11 CLASSES &amp; MIDNIGHT BUILDS.
-              </h2>
-              <p class="about-spread__copy">
-                I love digging down to the layer where software stops feeling magical and starts
-                making sense—whether that means cutting hallucinations in 1B language models with
-                <strong>HoneLM</strong>, fine-tuning open weights locally with <strong>Billet</strong>,
-                tuning search memory in my Rust chess engine <strong>Lumenquill</strong>, stitching
-                250 MP frames on Android in <strong>GigapixelCam</strong>, or writing live ray-marched
-                fractals in <strong>GLSL-Stress</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="contact-bands" id="contact-bands">
-            <div class="contact-band is-open" data-band>
-              <button type="button" class="contact-band__trigger editorial-grid" data-cursor="OPEN">
-                <span class="mono--label">01 // EMAIL</span>
-                <span class="title--l contact-band__heading">WRITE TO ME</span>
-                <span class="mono--label contact-band__arrow">↗</span>
-              </button>
-              <div class="contact-band__content editorial-grid">
-                <div class="contact-band__inner">
-                  <p>Open to collaborating on local AI tooling, Rust/systems work, and creative web builds.</p>
-                  <a href="mailto:aman.build@proton.me" class="char-cta title--m" data-cursor="MAIL">
-                    <span data-split-chars>aman.build@proton.me</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="contact-band" data-band>
-              <button type="button" class="contact-band__trigger editorial-grid" data-cursor="OPEN">
-                <span class="mono--label">02 // GITHUB</span>
-                <span class="title--l contact-band__heading">SOURCE CODE</span>
-                <span class="mono--label contact-band__arrow">↗</span>
-              </button>
-              <div class="contact-band__content editorial-grid">
-                <div class="contact-band__inner">
-                  <p>Explore every public repository, release binary, and experiment directly on GitHub.</p>
-                  <a href="https://github.com/AMANKUMAR7777?tab=repositories" target="_blank" rel="noopener noreferrer" class="char-cta title--m" data-cursor="GITHUB">
-                    <span data-split-chars>github.com/AMANKUMAR7777</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="contact-band" data-band>
-              <button type="button" class="contact-band__trigger editorial-grid" data-cursor="OPEN">
-                <span class="mono--label">03 // NETWORKS</span>
-                <span class="title--l contact-band__heading">LINKS</span>
-                <span class="mono--label contact-band__arrow">↗</span>
-              </button>
-              <div class="contact-band__content editorial-grid">
-                <div class="contact-band__inner contact-band__socials">
-                  <a href="https://www.linkedin.com/in/amankumar-builds/" target="_blank" rel="noopener noreferrer" class="char-cta mono--link" data-cursor="LINKEDIN">
-                    <span data-split-chars>LINKEDIN / IN / AMANKUMAR-BUILDS</span>
-                  </a>
-                  <a href="https://x.com/AMANKUM49168830" target="_blank" rel="noopener noreferrer" class="char-cta mono--link" data-cursor="X">
-                    <span data-split-chars>X.COM / @AMANKUM49168830</span>
-                  </a>
-                  <a href="https://amankumar7777.github.io/" target="_blank" rel="noopener noreferrer" class="char-cta mono--link" data-cursor="SITE">
-                    <span data-split-chars>AMANKUMAR7777.GITHUB.IO</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <footer class="site-footer editorial-grid">
-            <span class="mono--label">© 2026 AMAN KUMAR · CLASS 11 · INDIA</span>
-            <span class="mono--label">24 ORIGINAL PUBLIC PROJECTS · 0 FORKS</span>
-          </footer>
-        </section>
-      </main>
-    </div>
-
+      </section>
+    </main>
   </body>
 </html>

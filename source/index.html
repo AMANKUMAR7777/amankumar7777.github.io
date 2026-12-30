@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aman Kumar, developer</title>
+    <meta name="description" content="Aman Kumar is a Class 11 student in India who builds local AI tools, Rust programs, shaders and hardware experiments." />
+    <meta name="theme-color" content="#cdd1d2" />
+    <link rel="canonical" href="https://amankumar7777.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aman Kumar, developer" />
+    <meta property="og:description" content="Small, sharp software that runs on your own machine." />
+    <meta property="og:url" content="https://amankumar7777.github.io/" />
+    <meta property="og:image" content="https://amankumar7777.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function (d) {
+        var saved;
+        try { saved = localStorage.getItem('lights'); } catch (e) {}
+        var off = saved ? saved === 'off' : matchMedia('(prefers-color-scheme: dark)').matches;
+        d.dataset.lights = off ? 'off' : 'on';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion');
+          setTimeout(function () { d.classList.add('shown'); }, 3500);
+        }
+      })(document.documentElement);
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to projects</a>
+    <div id="stage" aria-hidden="true"></div>
+    <div id="cursor" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="name" href="#top" data-magnet>Aman Kumar</a>
+      <nav aria-label="Main">
+        <a class="line" href="#work">Work</a>
+        <a class="line" href="#more">More</a>
+        <a class="line" href="#about">About</a>
+        <a class="line" href="#contact">Contact</a>
+      </nav>
+      <button id="lights" class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights"><i></i></button>
+    </header>
+
+    <nav class="dots" aria-label="Featured projects">
+        <!--dots-->
+    </nav>
+
+    <main>
+      <section class="stop hero" id="top" data-stop>
+        <div class="pin">
+          <div class="copy">
+            <h1 class="big" data-hero-title>Small, sharp software that runs on your own machine.</h1>
+            <p class="text" data-hero>I'm Aman, a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
+            <div class="foot" data-hero>
+              <a class="key hot" href="#work" data-magnet>See the work</a>
+              <a class="key" href="#contact" data-magnet>Get in touch</a>
+            </div>
+            <p class="hint" data-hero>Drag the A to spin it. Click to knock it apart.</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="work">
+        <!--work-->
+      </div>
+
+      <section class="stop more" id="more" data-stop aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 id="more-title" class="big" data-title>More projects</h2>
+          <div class="chips" role="group" aria-label="Filter projects">
+              <!--filters-->
+          </div>
+          <ul class="rows"><!--list-->
+          </ul>
+        </div>
+      </section>
+
+      <section class="stop about" id="about" data-stop aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title" class="sr">About</h2>
+          <p class="say" data-ink>I like digging down to the layer where software stops feeling like magic and starts making sense. Most of it happens between classes, or around midnight.</p>
+        </div>
+      </section>
+
+      <section class="stop contact" id="contact" data-stop aria-labelledby="contact-title">
+        <div class="pin">
+          <div class="copy">
+            <h2 id="contact-title" class="big" data-title>Write to me</h2>
+            <p class="text" data-lines>I'm up for working together on local AI tools, Rust and systems projects, or a creative website. It's <time id="clock">my evening</time> in India right now.</p>
+            <div class="foot" data-rise>
+              <a class="key hot" href="mailto:aman.build@proton.me" data-magnet>aman.build@proton.me</a>
+              <button class="key" id="copy" type="button" data-magnet><span aria-live="polite">Copy address</span></button>
+            </div>
+            <p class="links" data-rise>
+              <a class="line" href="https://github.com/AMANKUMAR7777" target="_blank" rel="noopener">GitHub</a>
+              <a class="line" href="https://www.linkedin.com/in/amankumar-builds/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="line" href="https://x.com/AMANKUM49168830" target="_blank" rel="noopener">X</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
