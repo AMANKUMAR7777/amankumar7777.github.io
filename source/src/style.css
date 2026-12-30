@@ -212,6 +212,9 @@ main { overflow-x: clip; }
 }
 
 @media (max-width: 380px) {
+  .bar.top, .top nav { gap: 0.55rem; }
+  .grades label { width: 23px; }
+  .name { font-size: 0.85rem; }
   .key { padding: 0.7rem 0.95rem; }
   .foot { gap: 0.8rem; }
 }
