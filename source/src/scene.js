@@ -434,7 +434,27 @@ export function createStage(host, { still = false, quality = 2, locked = false }
         }
       }
     }
-    if (frames === 1 || still) onFirst?.();
+    onFirst?.();
+  }
+
+  // Compile every shader off the main thread first, so the page never freezes on a first visit.
+  async function warm() {
+    const jobs = [];
+    const prepare = (scene, cam, rt) => {
+      renderer.setRenderTarget(rt);
+      jobs.push(renderer.compileAsync(scene, cam));
+    };
+    cubes.material = shadowMat;
+    prepare(world, lamp, shadow);
+    cubes.material = cubeMat;
+    prepare(world, camera, picture);
+    const passes = [[beamPass, beam], [softPass, beam2], [focusPass, focus], [downPass, glow[0]], [upPass, glowUp[0]], [streakPass, streak[0]], [filmPass, null]];
+    for (const [material, rt] of passes) {
+      quad.material = material;
+      prepare(screen, flat, rt);
+    }
+    renderer.setRenderTarget(null);
+    await Promise.all(jobs);
   }
 
   let onFirst;
@@ -450,16 +470,16 @@ export function createStage(host, { still = false, quality = 2, locked = false }
 
   return {
     // Resolves once the first frame is on screen.
-    start: () =>
-      new Promise((done) => {
+    start: async () => {
+      await warm();
+      await new Promise((done) => {
         onFirst = () => (done(), (onFirst = null));
         last = performance.now();
         frames = 0;
         requestAnimationFrame(render);
         setTimeout(bakeNext, still ? 0 : 200);
-      }),
-    replay() {
-      if (!still) move.uIntro.value = 0;
+      });
+      host.classList.add('lit');
     },
     theme,
     rooms(list) {

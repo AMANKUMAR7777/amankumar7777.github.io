@@ -4,6 +4,7 @@ const head = /* glsl */ `
 precision highp float;
 precision highp int;
 precision highp sampler2D;
+#define FILM 2
 `;
 
 // Spotlight, shadow and haze helpers shared by everything in the set.

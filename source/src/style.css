@@ -40,8 +40,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .skip { position: fixed; z-index: 50; top: 0; left: 1rem; padding: 0.6rem 1rem; background: var(--accent); color: var(--on-accent); translate: 0 -110%; }
 .skip:focus { translate: 0 0; }
 
-#stage { position: fixed; inset: 0; height: 100lvh; z-index: -1; }
-#stage canvas { display: block; width: 100%; height: 100%; }
+/* The gradient stands in for the spotlight until the scene is ready. */
+#stage { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: radial-gradient(55% 75% at 34% 8%, color-mix(in srgb, var(--haze) 42%, var(--ground)), transparent), var(--ground); }
+#stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s; }
+#stage.lit canvas { opacity: 1; }
 
 #cursor {
   position: fixed; z-index: 40; top: -9px; left: -9px; width: 18px; height: 18px; border: 2px solid var(--accent);
@@ -231,9 +233,9 @@ main { overflow-x: clip; }
 
 /* ---------- opening: black, then the bars part ---------- */
 .motion:not(.shown) [data-hero-title], .motion:not(.shown) [data-hero] { visibility: hidden; }
-.motion .bar { transition: height 2.2s cubic-bezier(0.76, 0, 0.2, 1); }
+.motion .bar { transition: height 1.7s cubic-bezier(0.76, 0, 0.2, 1); }
 .motion:not(.shown) .bar { height: 50.2lvh; }
-.motion .bar > * { transition: opacity 0.9s 1.5s; }
+.motion .bar > * { transition: opacity 0.8s 1s; }
 .motion:not(.shown) .bar > * { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {

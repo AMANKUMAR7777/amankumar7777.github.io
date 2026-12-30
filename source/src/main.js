@@ -35,7 +35,7 @@ picks.forEach((input) => {
 
 const hash = location.hash;
 const small = Math.min(innerWidth, innerHeight) < 700 || (navigator.hardwareConcurrency || 8) < 4;
-const rolling = import('./scene.js')
+import('./scene.js')
   .then(({ createStage }) => {
     stage = createStage($('#stage'), { still: calm, quality: small && hash !== '#debug' ? 1 : 2, locked: hash === '#debug' });
     stage.theme(true);
@@ -184,7 +184,7 @@ function openHero() {
     done = true;
     root.classList.add('shown');
     gsap
-      .timeline({ delay: 1.5 })
+      .timeline({ delay: 1 })
       .from(chars, { ...unfocused, duration: 2.2, ease: 'power3.out', stagger: { each: 0.09, from: 'center' }, clearProps: 'filter' }, 0)
       .from('[data-hero]', { opacity: 0, filter: 'blur(8px)', duration: 1.4, ease: 'power2.out', stagger: 0.28, clearProps: 'filter' }, 1.1)
       .add(follow, 2.6);
@@ -244,10 +244,10 @@ function reveals() {
   });
 }
 
-const patience = new Promise((done) => setTimeout(done, 4000));
-Promise.all([document.fonts.ready, Promise.race([rolling, patience])]).then(() => {
+// The words never wait for the 3D scene. It fades in behind them when it is ready.
+const patience = new Promise((done) => setTimeout(done, 2500));
+Promise.race([document.fonts.ready, patience]).then(() => {
   if (!calm) {
-    stage?.replay();
     openHero();
     reveals();
   }
