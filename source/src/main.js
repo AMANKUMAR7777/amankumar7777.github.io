@@ -57,11 +57,9 @@ if (lenis) {
 
 const stops = $$('[data-stop]');
 const ticks = $$('[data-tick]');
-const played = $('.played');
-const playhead = $('.playhead');
 const sceneName = $('.scene');
 const navLinks = $$('.links-main a');
-const block = $('.block');
+const spot = $('.spot');
 let marks = [];
 let end = 1;
 let frame = { top: 0, height: innerHeight };
@@ -69,15 +67,15 @@ let frame = { top: 0, height: innerHeight };
 function measure() {
   marks = stops.map((el) => ({ top: el.getBoundingClientRect().top + scrollY, height: el.offsetHeight, id: el.id }));
   end = Math.max(1, root.scrollHeight - innerHeight);
-  ticks.forEach((t, i) => (t.style.left = `${100 * Math.min(1, marks[i].top / end)}%`));
   slide(true);
   frame = $('#stage').getBoundingClientRect();
   stage?.rooms(
     stops.map((el) => {
       const pin = $('.pin', el);
-      if (!pin) return [0.04, 0.6];
+      const roof = $('.top').offsetHeight / frame.height;
+      if (!pin) return [roof, 0.6];
       const words = Math.min(...[...pin.children].map((c) => c.offsetTop));
-      return [0.03, (words - frame.top) / frame.height - 0.02];
+      return [roof, (words - frame.top) / frame.height - 0.02];
     }),
   );
 }
@@ -96,9 +94,6 @@ function follow() {
     t.classList.toggle('here', i === here);
     t.classList.toggle('done', i < here);
   });
-  const seen = clamp01(scrollY / end);
-  played.style.scale = `${seen} 1`;
-  playhead.style.left = `${100 * seen}%`;
   sceneName.textContent = ticks[here]?.textContent || '';
   const inWork = here > 0 && here < 9;
   const now = navLinks.find((a) => a.hash === `#${id}` || (a.hash === '#work' && inWork)) || null;
@@ -109,15 +104,27 @@ function follow() {
   }
 }
 
-// The accent block in the menu follows the scene, or the pointer while it is over a link.
+// The spotlight follows the scene, or the pointer while it is over a link.
 let current = null;
 let hovered = null;
+let aim = null;
 function slide(instant) {
   const to = hovered || current;
   navLinks.forEach((a) => a.classList.toggle('lit', a === to));
-  const jump = instant || !block.classList.contains('on');
-  block.classList.toggle('on', !!to);
-  if (to?.offsetWidth) gsap.to(block, { x: to.offsetLeft, width: to.offsetWidth, duration: jump || calm ? 0 : 0.5, ease: 'expo.out', overwrite: true });
+  const wasOn = spot.classList.contains('on');
+  spot.classList.toggle('on', !!to);
+  if (!to?.offsetWidth) return;
+  const x = to.offsetLeft + to.offsetWidth / 2 - spot.offsetWidth / 2;
+  if (instant || calm || !wasOn) {
+    aim = x;
+    gsap.set(spot, { x, rotation: 0, overwrite: true });
+  } else if (x !== aim) {
+    // It hangs from the top edge, so it lags behind and swings before it settles.
+    const lean = Math.max(-26, Math.min(26, (x - aim) * 0.16));
+    aim = x;
+    gsap.to(spot, { x, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
+    gsap.timeline({ overwrite: 'auto' }).to(spot, { rotation: lean, duration: 0.18, ease: 'power2.out' }).to(spot, { rotation: 0, duration: 1.3, ease: 'elastic.out(1, 0.32)' });
+  }
 }
 navLinks.forEach((a) => {
   a.addEventListener('pointerenter', () => ((hovered = a), slide()));
@@ -126,19 +133,22 @@ navLinks.forEach((a) => {
 });
 $('.links-main').addEventListener('pointerleave', () => ((hovered = null), slide()));
 
-// Drag anywhere along the timeline to scrub through the film.
-const timeline = $('.timeline');
+// Drag across the cubes to scrub. Each cube is a scene, the gaps are the way between them.
+const timeline = $('.scenes');
 let drag = null;
 const seek = (e) => {
-  const b = timeline.getBoundingClientRect();
-  const y = clamp01((e.clientX - b.left) / b.width) * end;
+  const centers = ticks.map((t) => t.getBoundingClientRect()).map((b) => b.left + b.width / 2);
+  const last = centers.length - 1;
+  const at = clamp01((e.clientX - centers[0]) / (centers[last] - centers[0])) * last;
+  const i = Math.min(last - 1, Math.floor(at));
+  const y = Math.min(end, marks[i].top + (marks[i + 1].top - marks[i].top) * (at - i));
   if (lenis) lenis.scrollTo(y, { duration: 0.5, force: true });
   else scrollTo(0, y);
 };
 timeline.addEventListener('pointerdown', (e) => {
   if (e.button) return;
   stop();
-  drag = { x: e.clientX, moved: false, tick: !!e.target.closest('a') };
+  drag = { x: e.clientX, moved: false };
 });
 addEventListener('pointermove', (e) => {
   if (!drag) return;
@@ -148,8 +158,7 @@ addEventListener('pointermove', (e) => {
   seek(e);
 });
 for (const type of ['pointerup', 'pointercancel'])
-  addEventListener(type, (e) => {
-    if (drag && !drag.moved && !drag.tick && type === 'pointerup') seek(e);
+  addEventListener(type, () => {
     if (drag?.moved) timeline.dataset.dragged = '1';
     setTimeout(() => delete timeline.dataset.dragged, 0);
     drag = null;
@@ -197,11 +206,13 @@ function stop() {
   reel = 0;
   root.classList.remove('playing');
   $('.play').setAttribute('aria-label', 'Play the film');
+  $('.play span').textContent = 'Play';
 }
 async function play() {
   const mine = (reel = Date.now());
   root.classList.add('playing');
   $('.play').setAttribute('aria-label', 'Stop');
+  $('.play span').textContent = 'Stop';
   const glide = (y, duration, easing) => new Promise((done) => lenis.scrollTo(y, { duration, easing, force: true, onComplete: done }));
   const cut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   if (scrollY > end - 40) lenis.scrollTo(0, { immediate: true });
@@ -351,7 +362,7 @@ chips.forEach((chip) =>
 /* ---------- pointer ---------- */
 
 const ndc = (e) => [(e.clientX / innerWidth) * 2 - 1, 1 - ((e.clientY - frame.top) / frame.height) * 2];
-const solid = (t) => t.closest?.('a, button, label, h1, h2, h3, p, li, .bar');
+const solid = (t) => t.closest?.('a, button, label, h1, h2, h3, p, li, .top, .dock');
 
 if (fine && !calm) {
   const cursor = $('#cursor');

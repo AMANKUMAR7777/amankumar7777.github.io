@@ -33,22 +33,36 @@
     <div id="stage" aria-hidden="true"></div>
     <div id="cursor" aria-hidden="true"></div>
 
-    <header class="bar top">
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="cube" viewBox="0 0 20 22">
+        <path fill="var(--top, currentColor)" d="M10 0 20 5.5 10 11 0 5.5z" />
+        <path fill="var(--left, currentColor)" d="M0 5.5 10 11v11L0 16.5z" />
+        <path fill="var(--right, currentColor)" d="M20 5.5 10 11v11l10-5.5z" />
+        <path fill="#000" fill-opacity="0.34" d="M0 5.5 10 11v11L0 16.5z" />
+        <path fill="#000" fill-opacity="0.6" d="M20 5.5 10 11v11l10-5.5z" />
+      </symbol>
+    </svg>
+    <div class="shutter up" aria-hidden="true"></div>
+    <div class="shutter down" aria-hidden="true"></div>
+
+    <header class="top">
       <a class="name" href="#top" data-magnet>Aman Kumar</a>
       <nav class="links-main" aria-label="Main">
-        <i class="block" aria-hidden="true"></i>
+        <i class="spot" aria-hidden="true"></i>
         <a href="#work">Work</a>
         <a href="#more">More</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <fieldset class="grades">
-        <legend class="sr">Color theme</legend>
-        <label title="Night"><input type="radio" name="grade" value="night" /><i></i><span class="sr">Night</span></label>
-        <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><i></i><span class="sr">Darkroom</span></label>
-        <label title="Dusk"><input type="radio" name="grade" value="dusk" /><i></i><span class="sr">Dusk</span></label>
-      </fieldset>
-      <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+      <div class="side">
+        <fieldset class="grades">
+          <legend class="sr">Color theme</legend>
+          <label title="Night"><input type="radio" name="grade" value="night" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Night</span></label>
+          <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Darkroom</span></label>
+          <label title="Dusk"><input type="radio" name="grade" value="dusk" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Dusk</span></label>
+        </fieldset>
+        <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+      </div>
     </header>
 
     <dialog class="menu" aria-label="Menu">
@@ -64,12 +78,10 @@
       </nav>
     </dialog>
 
-    <div class="bar bottom">
-      <button class="play" type="button" data-play aria-label="Play the film" hidden><i aria-hidden="true"></i></button>
-      <nav class="timeline" aria-label="Scenes">
-        <div class="track" aria-hidden="true"><div class="played"></div></div>
+    <div class="dock">
+      <button class="play" type="button" data-play aria-label="Play the film" hidden><i aria-hidden="true"></i><span aria-hidden="true">Play</span></button>
+      <nav class="scenes" aria-label="Scenes">
           <!--ticks-->
-        <i class="playhead" aria-hidden="true"></i>
       </nav>
       <p class="scene" aria-hidden="true">Opening</p>
     </div>

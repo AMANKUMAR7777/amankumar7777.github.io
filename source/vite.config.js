@@ -46,7 +46,7 @@ const filters = () =>
 
 const ticks = () =>
   [['top', 'Opening'], ...featured.map((p) => [p.id, p.name]), ['more', 'More projects'], ['about', 'About'], ['contact', 'Contact']]
-    .map(([id, name]) => `<a href="#${id}" data-tick="${id}"><span>${esc(name)}</span></a>`)
+    .map(([id, name]) => `<a href="#${id}" data-tick="${id}"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>${esc(name)}</span></a>`)
     .join('\n          ');
 
 const scenes = () => featured.map((p) => `<a href="#${p.id}">${esc(p.name)}</a>`).join('\n        ');

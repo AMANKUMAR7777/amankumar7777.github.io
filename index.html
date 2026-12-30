@@ -26,30 +26,44 @@
         }
       })(document.documentElement);
     </script>
-    <script type="module" crossorigin src="./assets/index-atI_oaqY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DFM-lOXI.css">
+    <script type="module" crossorigin src="./assets/index-BcNCe2bd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7nkiCLnx.css">
   </head>
   <body>
     <a class="skip" href="#work">Skip to projects</a>
     <div id="stage" aria-hidden="true"></div>
     <div id="cursor" aria-hidden="true"></div>
 
-    <header class="bar top">
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="cube" viewBox="0 0 20 22">
+        <path fill="var(--top, currentColor)" d="M10 0 20 5.5 10 11 0 5.5z" />
+        <path fill="var(--left, currentColor)" d="M0 5.5 10 11v11L0 16.5z" />
+        <path fill="var(--right, currentColor)" d="M20 5.5 10 11v11l10-5.5z" />
+        <path fill="#000" fill-opacity="0.34" d="M0 5.5 10 11v11L0 16.5z" />
+        <path fill="#000" fill-opacity="0.6" d="M20 5.5 10 11v11l10-5.5z" />
+      </symbol>
+    </svg>
+    <div class="shutter up" aria-hidden="true"></div>
+    <div class="shutter down" aria-hidden="true"></div>
+
+    <header class="top">
       <a class="name" href="#top" data-magnet>Aman Kumar</a>
       <nav class="links-main" aria-label="Main">
-        <i class="block" aria-hidden="true"></i>
+        <i class="spot" aria-hidden="true"></i>
         <a href="#work">Work</a>
         <a href="#more">More</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <fieldset class="grades">
-        <legend class="sr">Color theme</legend>
-        <label title="Night"><input type="radio" name="grade" value="night" /><i></i><span class="sr">Night</span></label>
-        <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><i></i><span class="sr">Darkroom</span></label>
-        <label title="Dusk"><input type="radio" name="grade" value="dusk" /><i></i><span class="sr">Dusk</span></label>
-      </fieldset>
-      <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+      <div class="side">
+        <fieldset class="grades">
+          <legend class="sr">Color theme</legend>
+          <label title="Night"><input type="radio" name="grade" value="night" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Night</span></label>
+          <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Darkroom</span></label>
+          <label title="Dusk"><input type="radio" name="grade" value="dusk" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Dusk</span></label>
+        </fieldset>
+        <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+      </div>
     </header>
 
     <dialog class="menu" aria-label="Menu">
@@ -72,23 +86,21 @@
       </nav>
     </dialog>
 
-    <div class="bar bottom">
-      <button class="play" type="button" data-play aria-label="Play the film" hidden><i aria-hidden="true"></i></button>
-      <nav class="timeline" aria-label="Scenes">
-        <div class="track" aria-hidden="true"><div class="played"></div></div>
-          <a href="#top" data-tick="top"><span>Opening</span></a>
-          <a href="#honelm" data-tick="honelm"><span>HoneLM</span></a>
-          <a href="#lumenquill" data-tick="lumenquill"><span>Lumenquill</span></a>
-          <a href="#billet" data-tick="billet"><span>Billet</span></a>
-          <a href="#glsl-stress" data-tick="glsl-stress"><span>GLSL Stress</span></a>
-          <a href="#paper-drive" data-tick="paper-drive"><span>Paper Drive Storage</span></a>
-          <a href="#gigapixelcam" data-tick="gigapixelcam"><span>GigapixelCam</span></a>
-          <a href="#pi-cpu-gpu" data-tick="pi-cpu-gpu"><span>Pi CPU vs GPU</span></a>
-          <a href="#siftai" data-tick="siftai"><span>SiftAI</span></a>
-          <a href="#more" data-tick="more"><span>More projects</span></a>
-          <a href="#about" data-tick="about"><span>About</span></a>
-          <a href="#contact" data-tick="contact"><span>Contact</span></a>
-        <i class="playhead" aria-hidden="true"></i>
+    <div class="dock">
+      <button class="play" type="button" data-play aria-label="Play the film" hidden><i aria-hidden="true"></i><span aria-hidden="true">Play</span></button>
+      <nav class="scenes" aria-label="Scenes">
+          <a href="#top" data-tick="top"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Opening</span></a>
+          <a href="#honelm" data-tick="honelm"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>HoneLM</span></a>
+          <a href="#lumenquill" data-tick="lumenquill"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Lumenquill</span></a>
+          <a href="#billet" data-tick="billet"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Billet</span></a>
+          <a href="#glsl-stress" data-tick="glsl-stress"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>GLSL Stress</span></a>
+          <a href="#paper-drive" data-tick="paper-drive"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Paper Drive Storage</span></a>
+          <a href="#gigapixelcam" data-tick="gigapixelcam"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>GigapixelCam</span></a>
+          <a href="#pi-cpu-gpu" data-tick="pi-cpu-gpu"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Pi CPU vs GPU</span></a>
+          <a href="#siftai" data-tick="siftai"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>SiftAI</span></a>
+          <a href="#more" data-tick="more"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>More projects</span></a>
+          <a href="#about" data-tick="about"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>About</span></a>
+          <a href="#contact" data-tick="contact"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Contact</span></a>
       </nav>
       <p class="scene" aria-hidden="true">Opening</p>
     </div>
