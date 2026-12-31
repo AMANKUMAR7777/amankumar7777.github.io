@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hard Shoulder</title>
+<meta name="claude:search" content="A first-person motorcycle game that runs in the browser, made for phones and also playable with a keyboard or gamepad. Ride freely along an endless motorway through traffic, with overcast, sunset, night and rain settings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0d0f">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url(assets/fonts/barlow-condensed-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+:root { --ink: #eef0f1; --dim: #b4babf; --line: rgba(255,255,255,.2); --amber: #ff9d3c; --panel: rgba(12,14,16,.86); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #0b0d0f; color: var(--ink); font: 500 18px/1.35 "Barlow Condensed", "Arial Narrow", sans-serif; overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+#title { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: max(24px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); background: linear-gradient(0deg, rgba(8,9,10,.82), rgba(8,9,10,0) 62%); }
+h1 { font-size: clamp(52px, 13vmin, 112px); line-height: .86; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+#title p { max-width: 32em; color: var(--dim); font-size: 20px; }
+#go { align-self: flex-start; min-height: 56px; padding: 0 34px; font-size: 24px; font-weight: 600; background: var(--amber); color: #171006; border-radius: 4px; }
+#go:hover { background: #ffb161; }
+#status.error { color: #ffc3ae; }
+#bar { width: min(320px, 70vw); height: 4px; background: var(--line); } #bar::after { content: ""; display: block; height: 100%; width: 100%; transform-origin: 0 0; transform: scaleX(var(--p, 0)); background: var(--amber); transition: transform .25s; }
+
+#hud, #pads, #open { display: none; } .playing #hud, .playing #open { display: block; } .paused #hud, .paused #pads, .paused #open { display: none !important; }
+#hud { padding: 6px 14px 8px; border-radius: 6px; background: rgba(10,12,14,.34); position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); text-shadow: 0 1px 6px rgba(0,0,0,.7); font-variant-numeric: tabular-nums; pointer-events: none; }
+#hud b { font-size: 50px; line-height: 1; font-weight: 600; } #hud span { color: #dfe3e5; } #hud div { font-size: 18px; color: #dfe3e5; }
+#open { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); width: 48px; height: 48px; border-radius: 50%; background: rgba(10,12,14,.42); } #open i { display: block; width: 14px; height: 16px; margin: auto; border: solid var(--ink); border-width: 0 4px; }
+#say { position: fixed; top: 16%; left: 50%; transform: translateX(-50%); padding: 8px 18px; background: rgba(10,12,14,.62); border-radius: 4px; font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; } #say.on { opacity: 1; }
+
+@media (pointer: coarse) { .playing #pads { display: block; } }
+#pads > * { position: fixed; bottom: 0; touch-action: none; }
+#steer { left: 0; width: 46%; height: 62%; } #steer::before { content: ""; position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); width: min(230px, 76%); height: 64px; transform: translateX(-50%); border: 2px solid var(--line); border-radius: 32px; background: rgba(10,12,14,.22); }
+#steer i { position: absolute; left: calc(50% - 28px); bottom: calc(max(26px, env(safe-area-inset-bottom)) + 4px); width: 56px; height: 56px; border-radius: 50%; background: rgba(238,240,241,.32); border: 2px solid rgba(255,255,255,.45); } #steer.on i { background: rgba(238,240,241,.55); }
+[data-steer="tilt"] #steer { display: none; }
+.pedal { bottom: max(22px, env(safe-area-inset-bottom)) !important; border: 2px solid var(--line); border-radius: 12px; background: linear-gradient(0deg, rgba(255,157,60,.6) calc(var(--v, 0) * 100%), rgba(10,12,14,.28) 0); display: grid; place-items: end center; padding-bottom: 12px; font-size: 18px; }
+#throttle { right: max(20px, env(safe-area-inset-right)); width: 88px; height: min(190px, 48vh); } #brake { right: calc(max(20px, env(safe-area-inset-right)) + 104px); width: 80px; height: min(120px, 34vh); background: linear-gradient(0deg, rgba(226,70,56,.65) calc(var(--v, 0) * 100%), rgba(10,12,14,.28) 0); }
+
+#menu { position: fixed; inset: 0; display: flex; justify-content: flex-end; background: rgba(6,7,8,.35); }
+#menu section { width: min(460px, 100%); height: 100%; overflow: auto; overscroll-behavior: contain; padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 24px 24px; background: var(--panel); display: grid; gap: 14px; align-content: start; }
+#menu h2 { font-size: 34px; line-height: 1; font-weight: 600; } fieldset { border: 0; padding: 0; min-width: 0; } legend { color: var(--dim); margin-bottom: 5px; padding: 0; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; } .seg button { flex: 1; min-height: 44px; padding: 0 6px; } .seg button + button { border-left: 1px solid var(--line); } .seg button:hover { background: rgba(255,255,255,.08); } .seg button[aria-pressed="true"] { background: var(--ink); color: #101214; font-weight: 600; } .seg button:focus-visible { outline-offset: -4px; }
+details { font-size: 16px; color: var(--dim); } summary { min-height: 44px; line-height: 44px; font-size: 18px; color: var(--ink); cursor: pointer; } details ul { padding: 6px 0 6px 18px; } details a { color: var(--ink); }
+.row { display: flex; gap: 10px; } .row button { flex: 1; min-height: 50px; border-radius: 4px; border: 1px solid var(--line); font-weight: 600; } #resume { background: var(--amber); color: #171006; border-color: transparent; }
+#keys { color: var(--dim); font-size: 16px; } @media (pointer: coarse) { #keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/loaders/GLTFLoader.js": "./vendor/addons/GLTFLoader.js" } }</script>
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="First-person view from a motorcycle on a motorway"></canvas>
+<div id="title"><h1>Hard Shoulder</h1><p>An endless motorway, a 600&nbsp;cc sportbike and nowhere to be.</p><button id="go" hidden>Ride</button><div id="bar"></div><p id="status" role="status">Loading the road</p></div>
+<div id="hud"><b id="kmh">0</b> <span>km/h</span><div><span id="dist">0.0</span> km</div></div>
+<button id="open" aria-label="Pause and settings"><i></i></button>
+<div id="say" role="status"></div>
+<div id="pads"><div id="steer" aria-label="Steer"><i></i></div><div id="brake" class="pedal">Brake</div><div id="throttle" class="pedal">Throttle</div></div>
+<div id="menu" hidden><section aria-label="Settings">
+<h2>Paused</h2>
+<div class="row"><button id="resume">Keep riding</button><button id="reset">Restart from shoulder</button></div>
+<fieldset><legend>Sky</legend><div class="seg" data-opt="sky"><button value="overcast">Overcast</button><button value="sunset">Sunset</button><button value="night">Night</button></div></fieldset>
+<fieldset><legend>Road</legend><div class="seg" data-opt="rain"><button value="false">Dry</button><button value="true">Rain</button></div></fieldset>
+<fieldset><legend>Traffic</legend><div class="seg" data-opt="traffic"><button value="0">None</button><button value="0.35">Light</button><button value="0.7">Normal</button><button value="1">Heavy</button></div></fieldset>
+<fieldset><legend>Camera</legend><div class="seg" data-opt="view"><button value="helmet">Helmet</button><button value="tank">Dashboard</button></div></fieldset>
+<fieldset><legend>Phone steering</legend><div class="seg" data-opt="steer"><button value="touch">Thumb</button><button value="tilt">Tilt</button></div></fieldset>
+<fieldset><legend>Graphics</legend><div class="seg" data-opt="gfx"><button value="low">Low</button><button value="medium">Medium</button><button value="high">High</button></div></fieldset>
+<fieldset><legend>Sound</legend><div class="seg" data-opt="sound"><button value="true">On</button><button value="false">Off</button></div></fieldset>
+<p id="keys">W A S D or arrows to ride, T sky, R rain, C camera, M sound, Esc pause. Gamepads work too.</p>
+<details><summary>Credits</summary><p>Vehicle models, simplified and repainted for this game, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>:</p><ul><li><a href="https://sketchfab.com/3d-models/kawasaki-ninja-zx-6r-4af2b6840b8045a5af5e8df8a85f04fa" target="_blank" rel="noopener">Kawasaki ninja ZX-6R</a> by valvetin</li><li><a href="https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3" target="_blank" rel="noopener">VW up!</a> by esprit3d.website (Shogos_esprit)</li><li><a href="https://sketchfab.com/3d-models/honda-civic-type-r-98-free-asset-b9604dd71c6546ec842702682019492a" target="_blank" rel="noopener">Honda Civic Type R '98 (Free Asset)</a> by tiedtke</li><li><a href="https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422" target="_blank" rel="noopener">[FREE] BMW M3 E30</a> by Martin Trafas (Bexxie)</li><li><a href="https://sketchfab.com/3d-models/2015-hyundai-tucson-7674a3bd168a451daf73fc0a33d39589" target="_blank" rel="noopener">2015 Hyundai Tucson</a> by razor24</li><li><a href="https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476" target="_blank" rel="noopener">2011 Dacia Duster</a> by razor24</li><li><a href="https://sketchfab.com/3d-models/mercedes-benz-sprinter-2006-f69de1315bb049c8946d57f6006acd73" target="_blank" rel="noopener">Mercedes Benz Sprinter 2006</a> by Max (Max-5532)</li></ul><p>Plants, ground and skies from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> and <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a> (CC0). Hands from WebXR Input Profiles, copyright 2019 Amazon (MIT). Drawn with three.js (MIT). Vehicle names and badges belong to their makers, who are not connected with this game.</p></details>
+</section></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
