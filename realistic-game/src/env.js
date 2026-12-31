@@ -2,11 +2,11 @@
 import * as T from 'three';
 
 export const PRESETS = {
-  overcast: { sky: 'overcast', bright: .1, I: 1, exposure: 2.05, fog: .00165, tint: [.92, 1, 1.09], sat: .86, contrast: 1.1, lamps: 0, beam: .0, cars: .55, grain: .05 },
-  sunset: { sky: 'sunset', bright: -.09, I: .8, exposure: 1.3, fog: .0012, tint: [1.03, 1, .98], sat: 1.02, contrast: 1.1, lamps: .25, beam: .3, cars: .9, grain: .05 },
-  night: { sky: 'night', bright: .2, I: .026, exposure: 1.75, fog: .0013, tint: [1.02, .96, 1.07], sat: .92, contrast: 1.08, lamps: 1, beam: 1, cars: .5, grain: .085 },
+  overcast: { sky: 'overcast', bright: .1, I: 1, exposure: 2.5, fog: .00021, tint: [.965, 1, 1.03], sat: .98, contrast: 1.1, lamps: 0, beam: .0, cars: .55, grain: .05 },
+  sunset: { sky: 'sunset', bright: -.09, I: .8, exposure: 1.3, fog: .00016, tint: [1.03, 1, .98], sat: 1.02, contrast: 1.1, lamps: .25, beam: .3, cars: .9, grain: .05 },
+  night: { sky: 'night', bright: .2, I: .042, exposure: 1.75, fog: .00035, tint: [1.02, .96, 1.07], sat: .92, contrast: 1.08, lamps: 1, beam: 1, cars: .5, grain: .085 },
 };
-export const RAIN_SKY = { sky: 'rain', bright: .06, exposure: 1.5, fog: .0031, tint: [.89, .99, 1.12], sat: .74 };
+export const RAIN_SKY = { sky: 'rain', bright: .06, exposure: 1.5, fog: .0012, tint: [.89, .99, 1.12], sat: .74 };
 
 export const SKY_GLSL = /* glsl */`
   uniform sampler2D uSky; uniform vec4 uSkyP; uniform vec4 uAir;   // uSkyP: range, K, covered part, rotation. uAir: fog density, sky level, fog level, time
@@ -67,7 +67,7 @@ export class Environment {
     this.pmrem = new T.PMREMGenerator(renderer);
   }
   async set(name, rain, meta) {
-    const p = { ...PRESETS[name], ...(rain ? (name === 'night' ? { fog: .0026 } : name === 'sunset' ? { ...RAIN_SKY, exposure: 1.4, tint: [1.02, 1, 1.02] } : RAIN_SKY) : {}) }; const m = meta[p.sky];
+    const p = { ...PRESETS[name], ...(rain ? (name === 'night' ? { fog: .0012 } : name === 'sunset' ? { ...RAIN_SKY, exposure: 1.4, tint: [1.02, 1, 1.02] } : RAIN_SKY) : {}) }; const m = meta[p.sky];
     if (!this.cache[p.sky]) { const t = await this.load(p.sky); t.colorSpace = T.NoColorSpace; t.wrapS = T.RepeatWrapping; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.needsUpdate = true; this.cache[p.sky] = t; }
     this.preset = p; G.uSky.value = this.cache[p.sky];
     // -z is u = .25 in atan(z,x) terms; turn the sky so that its brightest part sits `bright` turns from straight ahead

@@ -20,7 +20,7 @@ The licence covers the 3D models as declared by the people who uploaded them. Ve
 
 ## Public domain (CC0)
 
-- [Poly Haven](https://polyhaven.com): trees, shrubs and grass (fir_tree_01, pine_tree_01, fir_sapling_medium, jacaranda_tree, tree_small_02, island_tree_01, searsia_lucida, shrub_02, grass_medium_01, grass_medium_02), ground scans (asphalt_track, leafy_grass, leaves_forest_ground), skies (kloofendal_overcast, belfast_sunset, overcast_soil, qwantani_night, "puresky" versions)
+- [Poly Haven](https://polyhaven.com): trees, shrubs and grass (fir_tree_01, pine_tree_01, fir_sapling_medium, jacaranda_tree, tree_small_02, island_tree_01, searsia_lucida, shrub_02, grass_medium_01, grass_medium_02), ground scans (asphalt_track, leafy_grass, leaves_forest_ground, aerial_rocks_02, aerial_beach_01), roof tiles (clay_roof_tiles_02), skies (kloofendal_overcast, belfast_sunset, overcast_soil, qwantani_night, "puresky" versions)
 - [ambientCG](https://ambientcg.com): Leather008
 
 ## Code and fonts
@@ -29,4 +29,4 @@ The licence covers the 3D models as declared by the people who uploaded them. Ve
 - Hand models from [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles): MIT, copyright 2019 Amazon. Text in `assets/HANDS-LICENSE.txt`
 - Barlow Condensed: SIL Open Font License, see `assets/fonts/OFL.txt`
 
-The lorry, road, bridges, signs, rider's suit and all sounds were made for this game. Place names are invented.
+The island, its map, roads, houses, landmarks, the lorry, bridges, signs, rider's suit and all sounds were made for this game. Place names are invented.
