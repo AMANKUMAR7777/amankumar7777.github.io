@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aman Kumar, developer</title>
+    <meta name="description" content="Aman Kumar is a Class 11 student in India who builds local AI tools, Rust programs, shaders and hardware experiments." />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://amankumar7777.github.io/archive/film/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="./favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aman Kumar, developer" />
+    <meta property="og:description" content="Small, sharp software that runs on your own machine." />
+    <meta property="og:url" content="https://amankumar7777.github.io/" />
+    <meta property="og:image" content="https://amankumar7777.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function (d) {
+        var saved;
+        try { saved = localStorage.getItem('grade'); } catch (e) {}
+        d.dataset.grade = /^(night|darkroom|dusk)$/.test(saved) ? saved : 'night';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion');
+          setTimeout(function () { d.classList.add('shown'); }, 6000);
+        }
+      })(document.documentElement);
+    </script>
+    <script type="module" crossorigin src="./assets/index-BAYax6ps.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-HrXvkAzQ.css">
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to projects</a>
+    <div id="stage" aria-hidden="true"></div>
+    <div id="cursor" aria-hidden="true"></div>
+
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="cube" viewBox="0 0 20 22">
+        <path fill="var(--top, currentColor)" d="M10 0 20 5.5 10 11 0 5.5z" />
+        <path fill="var(--left, currentColor)" d="M0 5.5 10 11v11L0 16.5z" />
+        <path fill="var(--right, currentColor)" d="M20 5.5 10 11v11l10-5.5z" />
+        <path fill="#000" fill-opacity="0.34" d="M0 5.5 10 11v11L0 16.5z" />
+        <path fill="#000" fill-opacity="0.6" d="M20 5.5 10 11v11l10-5.5z" />
+      </symbol>
+    </svg>
+    <div class="shutter up" aria-hidden="true"></div>
+    <div class="shutter down" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="name" href="#top" data-magnet>Aman Kumar</a>
+      <nav class="links-main" aria-label="Main">
+        <i class="spot" aria-hidden="true"></i>
+        <a href="#work">Work</a>
+        <a href="#more">More</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="side">
+        <fieldset class="grades">
+          <legend class="sr">Color theme</legend>
+          <label title="Night"><input type="radio" name="grade" value="night" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Night</span></label>
+          <label title="Darkroom"><input type="radio" name="grade" value="darkroom" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Darkroom</span></label>
+          <label title="Dusk"><input type="radio" name="grade" value="dusk" /><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span class="sr">Dusk</span></label>
+        </fieldset>
+        <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+      </div>
+    </header>
+
+    <dialog class="menu" aria-label="Menu">
+      <button class="menu-close" type="button">Close</button>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#more">More projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav class="menu-scenes" aria-label="Featured projects">
+        <a href="#honelm">HoneLM</a>
+        <a href="#lumenquill">Lumenquill</a>
+        <a href="#billet">Billet</a>
+        <a href="#glsl-stress">GLSL Stress</a>
+        <a href="#paper-drive">Paper Drive Storage</a>
+        <a href="#gigapixelcam">GigapixelCam</a>
+        <a href="#pi-cpu-gpu">Pi CPU vs GPU</a>
+        <a href="#siftai">SiftAI</a>
+      </nav>
+    </dialog>
+
+    <div class="dock">
+      <button class="play" type="button" data-play aria-label="Play the film" hidden><i aria-hidden="true"></i><span aria-hidden="true">Play</span></button>
+      <nav class="scenes" aria-label="Scenes">
+          <a href="#top" data-tick="top"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Opening</span></a>
+          <a href="#honelm" data-tick="honelm"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>HoneLM</span></a>
+          <a href="#lumenquill" data-tick="lumenquill"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Lumenquill</span></a>
+          <a href="#billet" data-tick="billet"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Billet</span></a>
+          <a href="#glsl-stress" data-tick="glsl-stress"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>GLSL Stress</span></a>
+          <a href="#paper-drive" data-tick="paper-drive"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Paper Drive Storage</span></a>
+          <a href="#gigapixelcam" data-tick="gigapixelcam"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>GigapixelCam</span></a>
+          <a href="#pi-cpu-gpu" data-tick="pi-cpu-gpu"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Pi CPU vs GPU</span></a>
+          <a href="#siftai" data-tick="siftai"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>SiftAI</span></a>
+          <a href="#more" data-tick="more"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>More projects</span></a>
+          <a href="#about" data-tick="about"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>About</span></a>
+          <a href="#contact" data-tick="contact"><svg class="cube" viewBox="0 0 20 22" aria-hidden="true"><use href="#cube" /></svg><span>Contact</span></a>
+      </nav>
+      <p class="scene" aria-hidden="true">Opening</p>
+    </div>
+
+    <main>
+      <section class="stop hero" id="top" data-stop>
+        <div class="pin">
+          <div class="copy">
+            <h1 class="big" data-hero-title>Aman Kumar</h1>
+            <p class="tagline" data-hero>Small, sharp software that runs on your own machine.</p>
+            <p class="intro" data-hero>I'm a Class 11 student in India. I build local AI tools, Rust programs, shaders and the odd hardware experiment.</p>
+            <div class="foot" data-hero>
+              <button class="key hot" type="button" data-play data-magnet hidden>Play the film</button>
+              <a class="key" href="#work" data-magnet>Browse the work</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="work">
+        
+        <section class="stop project" id="honelm" data-copy="left" data-stop aria-labelledby="honelm-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="honelm-title" class="big" data-title>HoneLM</h2>
+              <p class="text" data-lines>Makes small language models check their own work. On my 80-case benchmark, Llama 3.2 1B went from 70% correct to 92.5% with no fine-tuning. The extra checking makes each answer take about 1.7 times as long.</p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/HoneLM" target="_blank" rel="noopener" aria-label="View the HoneLM code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Python, Ollama</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>All 80 test cases. The six glowing ones are still wrong.</span></p>
+          </div>
+        </section>
+        <section class="stop project" id="lumenquill" data-copy="right" data-stop aria-labelledby="lumenquill-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="lumenquill-title" class="big long" data-title>Lumenquill</h2>
+              <p class="text" data-lines>A chess engine built on Reckless 0.9.0. I changed how the search uses memory and how it manages the clock, so it keeps to its deadline from the very first pass.</p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/lumenquill" target="_blank" rel="noopener" aria-label="View the Lumenquill code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Rust</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>A king, and one line of play lit up. The engine keeps a compact line like this for every opening move it searches.</span></p>
+          </div>
+        </section>
+        <section class="stop project" id="billet" data-copy="left" data-stop aria-labelledby="billet-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="billet-title" class="big" data-title>Billet</h2>
+              <p class="text" data-lines>Fine-tune small open models on your own GPU or CPU. Drop in a dataset, pick a model and watch the loss curve live. The 4-bit mode is tested on 4 GB graphics cards.</p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/billet-llm-trainer" target="_blank" rel="noopener" aria-label="View the Billet code on GitHub" data-magnet>View the code</a>
+                <span class="stack">JavaScript, Python, LoRA and QLoRA</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>The block is the frozen model. The glowing strips are the LoRA adapter, the only part that gets trained.</span></p>
+          </div>
+        </section>
+        <section class="stop project" id="glsl-stress" data-copy="right" data-stop aria-labelledby="glsl-stress-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="glsl-stress-title" class="big" data-title>GLSL Stress</h2>
+              <p class="text" data-lines>A graphics card stress test that runs in the browser. It ray-marches one of six fractals, tracks frame pacing, and lets you rewrite the shader while it runs.</p>
+              <div class="foot" data-rise>
+                <a class="key hot" href="https://glsl-stress.vercel.app" target="_blank" rel="noopener" aria-label="Open the GLSL Stress demo" data-magnet>Open the demo</a>
+                <a class="key" href="https://github.com/AMANKUMAR7777/GLSL-Stress" target="_blank" rel="noopener" aria-label="View the GLSL Stress code on GitHub" data-magnet>View the code</a>
+                <span class="stack">JavaScript, WebGL, GLSL</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>A Menger sponge, one of the six fractals.</span></p>
+          </div>
+        </section>
+        <section class="stop project" id="paper-drive" data-copy="left" data-stop aria-labelledby="paper-drive-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="paper-drive-title" class="big" data-title>Paper Drive Storage</h2>
+              <p class="text" data-lines>Stores files on printed paper, up to about 550 KB on one A4 page. Eight colors carry three bits per cell, and error correction recovers the file from a smudged or crooked scan.</p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/PDS-Paper-Drive-Storage-" target="_blank" rel="noopener" aria-label="View the Paper Drive Storage code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Python</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>One printed page. The glowing corners let the decoder find the sheet and flatten it.</span></p>
+          </div>
+        </section>
+        <section class="stop project" id="gigapixelcam" data-copy="right" data-stop aria-labelledby="gigapixelcam-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="gigapixelcam-title" class="big long" data-title>GigapixelCam</h2>
+              <p class="text" data-lines>An Android camera that stitches overlapping shots into one huge photo. Five 50 MP frames can make a 250 MP picture, and the phone takes each shot itself once you are lined up and steady.</p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/gigapixel-camera" target="_blank" rel="noopener" aria-label="View the GigapixelCam code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Dart, Flutter, Android</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>Five overlapping frames, one picture.</span></p>
+          </div>
+        </section>
+        <section class="stop project" id="pi-cpu-gpu" data-copy="left" data-stop aria-labelledby="pi-cpu-gpu-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="pi-cpu-gpu-title" class="big" data-title>Pi CPU vs GPU</h2>
+              <p class="text" data-lines>A race between processor and graphics card to work out hexadecimal digits of π. Each digit can be found without the ones before it, so the graphics card can work on thousands at once.</p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/pi-cpu-gpu" target="_blank" rel="noopener" aria-label="View the Pi CPU vs GPU code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Rust, WGSL compute shaders</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>The first 620 hex digits of π. Taller bars are bigger digits, and every F glows.</span></p>
+          </div>
+        </section>
+        <section class="stop project" id="siftai" data-copy="right" data-stop aria-labelledby="siftai-title">
+          <div class="pin">
+            <div class="copy" data-tilt>
+              <h2 id="siftai-title" class="big" data-title>SiftAI</h2>
+              <p class="text" data-lines>Sorts a messy folder by what is inside the files, using a model on your own computer. You see every move before it happens, you can undo the batch, and nothing is ever deleted.</p>
+              <div class="foot" data-rise>
+                
+                <a class="key hot" href="https://github.com/AMANKUMAR7777/SiftAI" target="_blank" rel="noopener" aria-label="View the SiftAI code on GitHub" data-magnet>View the code</a>
+                <span class="stack">Python, Ollama</span>
+              </div>
+            </div>
+            <p class="subtitle"><span>Loose files above, sorted folders below. Follow the glowing ones.</span></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="stop more" id="more" data-stop aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 id="more-title" class="big" data-title>More projects</h2>
+          <div class="chips" role="group" aria-label="Filter projects">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">Everything <span>19</span></button>
+              <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI <span>2</span></button>
+              <button type="button" class="chip" data-filter="systems" aria-pressed="false">Systems <span>6</span></button>
+              <button type="button" class="chip" data-filter="web" aria-pressed="false">Web and graphics <span>11</span></button>
+          </div>
+          <ul class="rows">
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/rave34" target="_blank" rel="noopener">RAVE34</a></h3>
+              <p>A first-person winter night rally game with snow, drifting and procedural engine sound.</p>
+              <span class="stack">TypeScript, Three.js</span>
+              
+            </li>
+            <li class="row" data-group="ai">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/TokenFoundry" target="_blank" rel="noopener">TokenFoundry</a></h3>
+              <p>A Windows workspace for coding with local models. You review every edit before it touches the disk.</p>
+              <span class="stack">Python, Qt, Ollama</span>
+              
+            </li>
+            <li class="row" data-group="ai">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/forgesheet" target="_blank" rel="noopener">ForgeSheet</a></h3>
+              <p>Turns PDFs, notes and documents into fine-tuning datasets.</p>
+              <span class="stack">JavaScript, Ollama</span>
+              
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/youtube-remote" target="_blank" rel="noopener">YouTube Remote</a></h3>
+              <p>Makes your phone a remote for the YouTube video playing on your PC, over home Wi-Fi.</p>
+              <span class="stack">Local web app</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/rtx-5090-editorial" target="_blank" rel="noopener">RTX 5090 Editorial</a></h3>
+              <p>An unofficial product story, made as a study in scroll-driven layout.</p>
+              <span class="stack">TypeScript, GSAP</span>
+              <a class="line" href="https://amankumar7777.github.io/rtx-5090-editorial/" target="_blank" rel="noopener" aria-label="Open the RTX 5090 Editorial demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/gardenia-in-bloom" target="_blank" rel="noopener">Gardenia in Bloom</a></h3>
+              <p>A gardenia that branches and opens in your browser.</p>
+              <span class="stack">JavaScript, Canvas</span>
+              <a class="line" href="https://amankumar7777.github.io/gardenia-in-bloom/" target="_blank" rel="noopener" aria-label="Open the Gardenia in Bloom demo">Demo</a>
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/socket-watts" target="_blank" rel="noopener">SocketWatts</a></h3>
+              <p>A small Windows meter that shows wall and component power every two seconds.</p>
+              <span class="stack">C#, .NET</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/trigger-rumble" target="_blank" rel="noopener">Trigger Rumble</a></h3>
+              <p>Feel your gamepad triggers push back, with sound you steer using the left stick.</p>
+              <span class="stack">Gamepad API, Web Audio</span>
+              <a class="line" href="https://amankumar7777.github.io/trigger-rumble/" target="_blank" rel="noopener" aria-label="Open the Trigger Rumble demo">Demo</a>
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/pi-birthday-finder" target="_blank" rel="noopener">Pi Birthday Finder</a></h3>
+              <p>Finds your birth date inside the digits of π.</p>
+              <span class="stack">Rust</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/neuroplasticity" target="_blank" rel="noopener">Neuroplasticity</a></h3>
+              <p>A 3D map of the skills you are practicing.</p>
+              <span class="stack">3D web</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/linkdeck" target="_blank" rel="noopener">LinkDeck</a></h3>
+              <p>A link shortener with click analytics built in.</p>
+              <span class="stack">TypeScript</span>
+              
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/Atom-simulation-" target="_blank" rel="noopener">Atom Simulation</a></h3>
+              <p>An interactive model of atomic structure and orbital motion.</p>
+              <span class="stack">Python</span>
+              
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/sys-mon" target="_blank" rel="noopener">sys-mon</a></h3>
+              <p>A terminal monitor for processor cores, memory, disk and network.</p>
+              <span class="stack">Python</span>
+              
+            </li>
+            <li class="row" data-group="systems">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/fapt" target="_blank" rel="noopener">fapt</a></h3>
+              <p>Single-letter shortcuts for apt on Debian and Ubuntu.</p>
+              <span class="stack">Bash</span>
+              
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/CssAnimationStudio" target="_blank" rel="noopener">CSS Animation Studio</a></h3>
+              <p>Shape an easing curve by hand, preview it and copy the CSS.</p>
+              <span class="stack">JavaScript, CSS</span>
+              <a class="line" href="https://css-animation-studio-seven.vercel.app" target="_blank" rel="noopener" aria-label="Open the CSS Animation Studio demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/animatedWebpage" target="_blank" rel="noopener">Animated Webpage</a></h3>
+              <p>An early study in page transitions and scroll motion.</p>
+              <span class="stack">JavaScript, CSS</span>
+              <a class="line" href="https://animated-webpage-six.vercel.app" target="_blank" rel="noopener" aria-label="Open the Animated Webpage demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/MacOS" target="_blank" rel="noopener">macOS Web UI</a></h3>
+              <p>A desktop in the browser, with working windows and a dock.</p>
+              <span class="stack">HTML, CSS, JavaScript</span>
+              <a class="line" href="https://mac-os-three.vercel.app" target="_blank" rel="noopener" aria-label="Open the macOS Web UI demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/bratGenerator" target="_blank" rel="noopener">BRAT Generator</a></h3>
+              <p>Type a few words and get a poster.</p>
+              <span class="stack">JavaScript</span>
+              <a class="line" href="https://brat-generator-ashen.vercel.app" target="_blank" rel="noopener" aria-label="Open the BRAT Generator demo">Demo</a>
+            </li>
+            <li class="row" data-group="web">
+              <h3><a class="row-main" href="https://github.com/AMANKUMAR7777/two-person-chat" target="_blank" rel="noopener">Two-Person Chat</a></h3>
+              <p>A small chat app for exactly two people.</p>
+              <span class="stack">React</span>
+              
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="stop about" id="about" data-stop aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title" class="sr">About</h2>
+          <p class="say" data-ink>I like digging down to the layer where software stops feeling like magic and starts making sense. Most of it happens between classes, or around midnight.</p>
+        </div>
+      </section>
+
+      <section class="stop contact" id="contact" data-stop aria-labelledby="contact-title">
+        <div class="pin">
+          <div class="copy">
+            <h2 id="contact-title" class="big" data-title>Write to me</h2>
+            <p class="text" data-lines>I'm up for working together on local AI tools, Rust and systems projects, or a creative website. It's <time id="clock">my evening</time> in India right now.</p>
+            <div class="foot" data-rise>
+              <a class="key hot" href="mailto:aman.build@proton.me" data-magnet>aman.build@proton.me</a>
+              <button class="key" id="copy" type="button" data-magnet><span aria-live="polite">Copy address</span></button>
+            </div>
+            <p class="links" data-rise>
+              <a class="line" href="https://github.com/AMANKUMAR7777" target="_blank" rel="noopener">GitHub</a>
+              <a class="line" href="https://www.linkedin.com/in/amankumar-builds/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="line" href="https://x.com/AMANKUM49168830" target="_blank" rel="noopener">X</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
