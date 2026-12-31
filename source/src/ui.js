@@ -49,7 +49,7 @@ export function dressUp() {
   });
 
   // things come in one after another as they reach the screen
-  const io = new IntersectionObserver((list) => { let n = 0; for (const x of list) if (x.isIntersecting) { x.target.style.setProperty('--d', `${n++ * 70}ms`); x.target.classList.add('in'); io.unobserve(x.target); } }, { rootMargin: '0px 0px -9% 0px' });
+  const io = new IntersectionObserver((list) => { let n = 0; for (const x of list) if (x.isIntersecting) for (const el of x.target.closest('.contact') ? $$('.contact [data-in]:not(.in)') : [x.target]) { el.style.setProperty('--d', `${n++ * 70}ms`); el.classList.add('in'); io.unobserve(el); } }, { rootMargin: '0px 0px -9% 0px' });
   $$('[data-in]').forEach((el) => io.observe(el));
 
   // a sentence that lights up word by word while you scroll
