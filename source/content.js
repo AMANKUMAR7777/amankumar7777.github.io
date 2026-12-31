@@ -18,7 +18,9 @@ export const featured = [
     stack: ['Python', 'Ollama'],
     kind: 'Verification for small language models',
     text: 'Makes small language models check their own work. On my 80-case benchmark, Llama 3.2 1B went from 70% correct to 92.5% with no fine-tuning. The checking makes each answer take about 1.7 times as long.',
-    model: 'One light for each of the 80 test cases. A dark one is a wrong answer.',
+    model: 'Rough stone is one pass. The ring is HoneLM, checking and polishing.',
+    // every benchmark case: b right in one pass, f fixed by HoneLM, x still wrong
+    cases: 'xbbbbxxbfbbfxbfbbxbbbbbbbfbxbfbbbbbbbbbbbbbbbbbbbbbfbbbbbbfbbbbfbfbffffffffbbbfb',
     points: [
       ['It routes each question first', 'Maths, questions about a supplied text, plain facts and structured JSON fail in different ways, so each gets its own checking pipeline.'],
       ['Maths is worked out more than once', 'The model answers two or three times. If the answers disagree, a sandboxed calculator settles it.'],
@@ -43,7 +45,7 @@ export const featured = [
     stack: ['Rust', 'UCI'],
     kind: 'Chess engine in Rust',
     text: 'A chess engine built on Reckless 0.9.0. I changed how the search uses memory and how it manages the clock, so it keeps to its deadline from the very first pass.',
-    model: 'A back-rank mate. The rook takes the open file and the king has nowhere to go.',
+    model: 'A pawn on its way to becoming a queen.', act: 'Promote the pawn',
     points: [
       ['Less memory per move', 'Each opening move stores its best line in a compact form, and every search thread reuses one scratch table.'],
       ['A stricter clock', 'Deadlines apply from the first search pass, and the engine checks them more often when time is short.'],
@@ -58,7 +60,7 @@ export const featured = [
     stack: ['Python', 'JavaScript', 'QLoRA'],
     kind: 'Local fine-tuning studio',
     text: 'Fine-tune small open models on your own graphics card or processor. Drop in a dataset, pick a model and watch the loss fall live. The 4-bit mode is tested on 4 GB graphics cards.',
-    model: 'The metal block is the frozen model. The glowing strips are the small part that gets trained.',
+    model: 'The metal block is the frozen model. The glowing strips are the small part that gets trained.', act: 'Open the block',
     points: [
       ['Drop in almost any dataset', 'It reads JSONL, JSON, CSV and plain text, and works out whether the data is instructions, chat, questions or raw text.'],
       ['Made for small cards', 'Four-bit QLoRA runs on 4 GB of video memory. Without a graphics card it falls back to the processor.'],
@@ -73,7 +75,7 @@ export const featured = [
     stack: ['WebGL', 'GLSL', 'JavaScript'],
     kind: 'GPU stress test in the browser',
     text: 'A graphics card stress test that runs in the browser. It ray-marches one of six fractals, tracks frame pacing, and lets you rewrite the shader while it runs.',
-    model: 'A Mandelbulb, one of the six fractals, being ray-marched on your graphics card right now.',
+    model: 'A Mandelbulb, one of the six fractals, being ray-marched on your graphics card.', act: 'Shake it',
     points: [
       ['Six fractals, six kinds of load', 'Mandelbulb, Menger, Julia 4D, Gyroid, Sierpinski and Apollonian each lean on a different part of the graphics card.'],
       ['Repeatable benchmarks', 'Fixed runs of 10, 30 or 60 seconds report average and 1% low frame rates, frame times and how well speed holds as the card heats up.'],
@@ -87,7 +89,7 @@ export const featured = [
     stack: ['Python', 'Reed-Solomon'],
     kind: 'File storage on printed paper',
     text: 'Stores real files on printed paper, up to about 550 KB on one A4 page. Eight colors carry three bits per cell, and error correction recovers the file from a smudged or crooked scan.',
-    model: 'This sheet carries the words of the page you are reading, three bits to a cell.',
+    model: 'Printed cells lifting off the page. Move across the sheet to raise them.', act: 'Send a ripple',
     points: [
       ['Three bits in every cell', 'Using eight colors instead of black and white triples what one page can hold.'],
       ['It survives damage', 'Reed-Solomon error correction rebuilds the file when the paper is slightly smudged, scratched or folded.'],
@@ -101,7 +103,7 @@ export const featured = [
     stack: ['Flutter', 'Dart', 'Android'],
     kind: 'Stitching camera for Android',
     text: 'An Android camera that stitches overlapping shots into one huge photo. Five 50 MP frames can make a 250 MP picture, and the phone takes each shot itself once you are lined up and steady.',
-    model: 'Five overlapping frames, one picture. The photo is of this circuit board.',
+    model: 'A five-blade iris. Five shots make one picture.', act: 'Take a shot',
     points: [
       ['It takes the shots for you', 'The motion sensors follow your aim. Line up with the next target, hold still, and the camera fires.'],
       ['Seams are feathered away', 'Neighbouring frames overlap by about a quarter, and the app blends across that band in the background.'],
@@ -115,7 +117,8 @@ export const featured = [
     stack: ['Rust', 'wgpu', 'WGSL'],
     kind: 'Processor against graphics card',
     text: 'A race to work out hexadecimal digits of π. Each digit can be found without the ones before it, so the graphics card works on thousands at once. For 8,000 digits my GTX 1650 took 0.38 seconds and one processor core took 12.6.',
-    model: 'Real digits of π, worked out on your machine with the same formula.',
+    model: 'The race for 8,000 digits, replayed at real speed.', act: 'Run it again',
+    race: [['One CPU core', 12.585, '12.6 s'], ['Four CPU cores', 3.396, '3.4 s'], ['GTX 1650', 0.38352, '0.38 s']],
     points: [
       ['A formula that skips ahead', 'The Bailey, Borwein and Plouffe formula gives any hexadecimal digit of π directly, so the work splits perfectly.'],
       ['Three contenders', 'One processor core, every processor core through rayon, and a WGSL compute shader on the graphics card.'],
@@ -138,7 +141,7 @@ export const featured = [
     stack: ['Python', 'Ollama', 'SQLite'],
     kind: 'File organizer with a local model',
     text: 'Sorts a messy folder by what is inside the files, using a model on your own computer. You see every move before it happens, you can undo the batch, and nothing is ever deleted.',
-    model: 'Loose files finding their slots, then going back. That is the undo button.',
+    model: 'Loose files finding their stacks, and going back when you undo.', act: 'Sort the files',
     points: [
       ['Folders that mean something', 'Files land in places like Financial Records or Python Scripts rather than one big Documents folder.'],
       ['You approve every move', 'Preview and rename the proposed folders first. One click puts a whole batch back where it was.'],
